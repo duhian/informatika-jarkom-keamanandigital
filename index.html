@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul 3: Jaringan Komputer dan Keamanan Digital (2026/2027)</title>
+<style>
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-soft: #F4F2EC;
+  --border: #E5E2DC;
+  --border-strong: #D3CFC5;
+  --ink: #1F2937;
+  --ink-soft: #4B5563;
+  --muted: #6B7280;
+  --accent: #0F766E;
+  --accent-dark: #115E59;
+  --accent-soft: #F0FDFA;
+  --accent-tint: #CCFBF1;
+  --warn-bg: #FEF3C7;
+  --warn-ink: #92400E;
+  --warn-border: #FDE68A;
+  --ok: #16A34A;
+  --ok-soft: #F0FDF4;
+  --ok-border: #BBF7D0;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --danger-border: #FECACA;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03);
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header & Sticky 5-Tab Nav */
+.site-header {
+  background: rgba(250, 249, 246, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.brand-title {
+  font-size: 15px; font-weight: 700; color: var(--ink);
+  letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.brand-meta { font-size: 12px; color: var(--muted); }
+.nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav-tab {
+  appearance: none; border: 1px solid transparent; background: transparent;
+  color: var(--ink-soft); font: inherit; font-size: 14px; font-weight: 500;
+  padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.nav-tab:hover { background: var(--surface-soft); color: var(--ink); }
+.nav-tab.active { background: var(--accent); color: #FFFFFF; }
+
+/* Main Container */
+.container { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+.page[hidden] { display: none !important; }
+
+/* Cards & Typography */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 26px 28px; margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 34px 32px; margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--accent-tint);
+  padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+}
+h1 { font-size: clamp(25px, 3.6vw, 33px); line-height: 1.22; letter-spacing: -0.025em; margin: 0 0 12px; color: var(--ink); }
+h2 { font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; margin: 0 0 8px; color: var(--ink); }
+h3 { font-size: 17px; line-height: 1.35; margin: 20px 0 8px; color: var(--ink); }
+h3:first-child { margin-top: 0; }
+h4 { font-size: 15px; margin: 0 0 6px; color: var(--ink); }
+p { margin: 0 0 12px; color: var(--ink-soft); }
+p:last-child { margin-bottom: 0; }
+.lead { font-size: 16.5px; color: var(--ink-soft); max-width: 68ch; }
+.muted { color: var(--muted); font-size: 14px; }
+.small { font-size: 13px; color: var(--muted); }
+.tag-pengayaan {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-border);
+  padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 6px;
+}
+.tag-inti {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  color: var(--accent-dark); background: var(--accent-soft); border: 1px solid var(--accent-tint);
+  padding: 2px 8px; border-radius: 999px; vertical-align: middle;
+}
+.sec-badge {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+}
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.mini-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 15px 16px;
+}
+.mini-card h4 { font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+.mini-card p { font-size: 14px; margin: 0; }
+
+/* Callouts & Inline Analogy Note */
+.analogi-note {
+  margin: 12px 0; padding: 10px 14px; border-left: 3px solid var(--accent);
+  background: var(--accent-soft); border-radius: 0 8px 8px 0;
+  font-size: 14px; color: var(--ink-soft);
+}
+.analogi-note b { color: var(--accent-dark); font-weight: 600; }
+
+.info-callout {
+  margin: 14px 0; padding: 13px 16px; border-left: 3px solid var(--accent);
+  background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 14.5px; color: var(--ink);
+}
+.warn-callout {
+  margin: 14px 0; padding: 13px 16px; border-left: 3px solid #D97706;
+  background: #FFFBEB; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 14.5px; color: #78350F;
+}
+
+/* Tables (tanpa kolom Analogi) */
+.table-wrap {
+  overflow-x: auto; margin: 14px 0;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: var(--surface); }
+thead th {
+  text-align: left; font-weight: 600; font-size: 13px; color: var(--ink);
+  background: var(--surface-soft); padding: 10px 14px; border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  color: var(--ink-soft); vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody td:first-child { color: var(--ink); font-weight: 500; }
+
+/* Code / Pseudocode */
+pre.code {
+  font-family: var(--mono); font-size: 13.5px; line-height: 1.65;
+  background: #1E293B; color: #E2E8F0; padding: 15px 18px;
+  border-radius: var(--radius-sm); overflow-x: auto; margin: 10px 0 12px;
+}
+code {
+  font-family: var(--mono); font-size: 0.88em;
+  background: var(--surface-soft); border: 1px solid var(--border);
+  padding: 1px 5px; border-radius: 5px; color: var(--accent-dark);
+}
+pre.code code { background: none; border: none; padding: 0; color: inherit; }
+
+/* Flowchart mini SVG strip */
+.flow-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px; margin: 14px 0;
+}
+.flow-symbol-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+.flow-symbol-card svg { width: 96px; height: 48px; display: block; margin: 0 auto 6px; }
+.flow-symbol-card strong { display: block; font-size: 13.5px; color: var(--ink); }
+.flow-symbol-card span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+/* Buttons */
+.btn {
+  appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600;
+  padding: 8px 14px; border-radius: 9px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+.btn:hover:not(:disabled) { background: var(--surface-soft); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.btn.primary:hover:not(:disabled) { background: var(--accent-dark); }
+.btn.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }
+.btn.warn:hover:not(:disabled) { background: #FDE68A; }
+.btn.ghost { background: var(--surface); border-color: var(--border); color: var(--ink-soft); }
+.btn.sm { padding: 6px 11px; font-size: 12.5px; }
+
+/* Teh-Manis-Style Step Animation Player */
+.anim-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 22px; margin: 20px 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+}
+.anim-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.anim-badge {
+  font-size: 11.5px; font-weight: 700; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--accent-tint);
+  padding: 3px 10px; border-radius: 999px;
+}
+.anim-done-pill {
+  font-size: 11.5px; font-weight: 600; color: #166534;
+  background: var(--ok-soft); border: 1px solid var(--ok-border);
+  padding: 2px 9px; border-radius: 999px;
+}
+.anim-done-pill[hidden] { display: none; }
+.anim-title { font-size: 17px; font-weight: 700; color: var(--ink); margin: 4px 0 4px; }
+.anim-sub { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+.astage {
+  background: linear-gradient(180deg, #F4F8FB 0%, #EAF2F8 100%);
+  border: 1px solid #D9E5EE; border-radius: 12px; padding: 14px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; min-height: 250px;
+}
+.astage svg.anim-svg { width: 100%; max-width: 390px; height: auto; display: block; }
+.astage svg.anim-svg.paused, .astage svg.anim-svg.paused * { animation-play-state: paused !important; }
+.astep { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px; font-size: 14px; }
+.astep b {
+  color: var(--accent-dark); font-weight: 700; background: var(--accent-soft);
+  border: 1px solid var(--accent-tint); padding: 2px 10px; border-radius: 999px; font-size: 12.5px;
+}
+.astep span { font-weight: 600; color: var(--ink); }
+.pbar {
+  width: 100%; height: 7px; background: var(--surface-soft);
+  border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 10px 0 12px;
+}
+.pbar > div { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.45s cubic-bezier(.22,.61,.36,1); }
+.adesc {
+  font-size: 14.5px; color: var(--ink-soft); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 11px 14px; margin: 0 0 12px; min-height: 52px;
+}
+.actrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.actrl .btn { font-size: 12.5px; padding: 7px 12px; }
+.aresult { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border-strong); }
+.aresult[hidden] { display: none; }
+.aresult h4 { font-size: 15px; margin: 0 0 6px; color: var(--ink); }
+.aresult .core {
+  font-size: 14px; color: var(--ink); background: var(--ok-soft);
+  border: 1px solid var(--ok-border); border-radius: 9px; padding: 10px 13px; margin: 10px 0 12px;
+}
+.rel-box {
+  margin-top: 12px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+}
+.rel-box[hidden] { display: none; }
+.rel-item {
+  display: grid; grid-template-columns: minmax(125px, 210px) 1fr;
+  gap: 8px 14px; padding: 7px 0; border-bottom: 1px solid var(--border);
+  font-size: 13.5px; align-items: baseline;
+}
+.rel-item:last-child { border-bottom: none; padding-bottom: 2px; }
+.rel-item code {
+  font-family: var(--mono); font-size: 12.5px; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--accent-tint);
+  padding: 2px 7px; border-radius: 6px; display: inline-block; word-break: break-word;
+}
+
+/* Home cards & progress */
+.chapter-link-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px; cursor: pointer; text-align: left; font: inherit;
+  transition: border-color 0.18s ease, transform 0.15s ease;
+}
+.chapter-link-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.chapter-link-card h3 { margin: 4px 0 6px; font-size: 16px; }
+.chapter-link-card p { font-size: 13.5px; margin-bottom: 12px; }
+.chapter-link-footer { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+.progress-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-top: 14px; margin-top: 16px;
+  border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted);
+}
+
+/* Interactive Labs */
+.lab-box {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 20px; margin: 18px 0;
+}
+.lab-title { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+.lab-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 12px; }
+input[type="text"], input[type="number"], input[type="password"], select, textarea {
+  font: inherit; font-size: 14px; padding: 8px 11px;
+  border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--surface); color: var(--ink);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-tint); border-color: var(--accent); }
+textarea { width: 100%; min-height: 78px; resize: vertical; }
+
+.pill-btn {
+  appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink-soft); font: inherit; font-size: 13px; font-weight: 600;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all .15s ease;
+}
+.pill-btn:hover { border-color: var(--accent); color: var(--ink); }
+.pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Quality table highlights */
+.bad-cell { background: var(--danger-soft) !important; color: #991B1B !important; font-weight: 600; cursor: pointer; }
+.fixed-cell { background: var(--ok-soft) !important; color: #166534 !important; font-weight: 600; }
+
+/* Binary switches */
+.bit-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.bit-btn {
+  appearance: none; border: 1.5px solid var(--border-strong); background: var(--surface);
+  border-radius: 10px; padding: 10px 4px; cursor: pointer; text-align: center;
+  font: inherit; transition: all 0.16s ease;
+}
+.bit-btn .bit-val { display: block; font-size: 20px; font-weight: 800; font-family: var(--mono); color: var(--muted); }
+.bit-btn .bit-wt { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.bit-btn.on { background: var(--accent); border-color: var(--accent-dark); }
+.bit-btn.on .bit-val { color: #FFFFFF; }
+.bit-btn.on .bit-wt { color: #CCFBF1; }
+.bit-readout {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px 15px; margin-top: 10px; font-size: 14px;
+}
+
+/* Search pills */
+.array-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.arr-cell {
+  min-width: 44px; padding: 6px 8px; text-align: center;
+  border: 1.5px solid var(--border-strong); border-radius: 8px; background: var(--surface);
+  transition: all 0.2s ease;
+}
+.arr-cell .idx { display: block; font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
+.arr-cell .num { display: block; font-size: 15px; font-weight: 700; font-family: var(--mono); color: var(--ink); }
+.arr-cell.checked { background: var(--warn-bg); border-color: #D97706; }
+.arr-cell.found { background: var(--ok-soft); border-color: #16A34A; color: #166534; }
+.arr-cell.eliminated { opacity: 0.35; background: var(--surface-soft); }
+
+/* Accordions for secondary analogies & hints */
+details.more-analogi {
+  margin-top: 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); padding: 10px 14px;
+}
+details.more-analogi summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--accent-dark); list-style: none; }
+details.more-analogi summary::-webkit-details-marker { display: none; }
+details.more-analogi summary::before { content: "▸ "; }
+details.more-analogi[open] summary::before { content: "▾ "; }
+details.more-analogi ul { margin: 10px 0 4px; padding-left: 18px; font-size: 13.5px; color: var(--ink-soft); }
+details.more-analogi li { margin-bottom: 5px; }
+
+/* Quiz & Evaluation */
+.quiz-item { border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; margin-bottom: 12px; background: var(--bg); }
+.quiz-q { font-weight: 600; color: var(--ink); margin-bottom: 10px; font-size: 14.5px; }
+.quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+.quiz-opt {
+  text-align: left; padding: 9px 12px; border: 1px solid var(--border-strong);
+  border-radius: 8px; background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 14px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.quiz-opt.correct { background: var(--ok-soft); border-color: #16A34A; color: #14532D; font-weight: 600; }
+.quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: #7F1D1D; }
+.quiz-fb { margin-top: 8px; font-size: 13.5px; color: var(--ink-soft); }
+.eval-q { margin-bottom: 18px; background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px; }
+.eval-q label { display: block; font-weight: 600; font-size: 14.5px; margin-bottom: 7px; color: var(--ink); }
+
+.chapter-pager {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border);
+}
+
+/* Footer & Modal */
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 18px 20px; font-size: 12.5px; color: var(--muted); }
+.footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.footer-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--ink-soft);
+  font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+.footer-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #94A3B8; margin-right: 5px; vertical-align: middle; }
+.status-dot.live { background: #16A34A; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35);
+  display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  max-width: 520px; width: 100%; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+}
+
+/* Summary checklist */
+.check-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.check-list li {
+  position: relative; padding: 6px 0 6px 26px; color: var(--ink-soft); font-size: 15px;
+}
+.check-list li::before {
+  content: "✓"; position: absolute; left: 0; top: 6px;
+  color: var(--accent); font-weight: 800;
+}
+
+/* SVG animation helpers */
+.anim-svg text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.anim-svg .st { opacity: 0; transition: opacity 0.45s ease, transform 0.45s cubic-bezier(.22,.61,.36,1); }
+.anim-svg.s1 .on-s1,
+.anim-svg.s2 .on-s2,
+.anim-svg.s3 .on-s3,
+.anim-svg.s4 .on-s4,
+.anim-svg.s5 .on-s5 { opacity: 1; }
+
+/* Hide previous single-step highlights when advancing */
+.anim-svg.s2 .only-s1,
+.anim-svg.s3 .only-s2,
+.anim-svg.s4 .only-s3,
+.anim-svg.s5 .only-s4 { opacity: 0 !important; }
+
+/* Keyframes for Teh Manis & Von Neumann */
+@keyframes teaStream { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
+@keyframes teaStir {
+  0% { transform: translateX(-12px) rotate(-6deg); }
+  50% { transform: translateX(12px) rotate(6deg); }
+  100% { transform: translateX(-12px) rotate(-6deg); }
+}
+@keyframes teaSteam {
+  0% { transform: translateY(5px); opacity: 0.25; }
+  50% { transform: translateY(-5px); opacity: 0.85; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+@keyframes gentlePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes flowDash { to { stroke-dashoffset: -24; } }
+
+.anim-svg.s2 .tea-pour { animation: teaStream 0.85s ease-in-out infinite; }
+.anim-svg.s5 .tea-spoon { transform-origin: 160px 108px; animation: teaStir 1.15s ease-in-out infinite; }
+.anim-svg.s2 .steam-line { animation: teaSteam 2s ease-in-out infinite; }
+.anim-svg.s2 .steam-line.d2 { animation-delay: 0.55s; }
+.anim-svg.s2 .steam-line.d3 { animation-delay: 1.1s; }
+.anim-svg .dash-flow { stroke-dasharray: 6 6; animation: flowDash 1s linear infinite; }
+
+/* Tea liquid color & level */
+.anim-svg #tehWater { transform-origin: 160px 212px; transform: scaleY(0); transition: transform 0.7s ease, fill 0.8s ease; }
+.anim-svg.s2 #tehWater { transform: scaleY(0.95); fill: #D9ECF6; }
+.anim-svg.s3 #tehWater { fill: #C57B42; }
+.anim-svg.s4 #tehWater { fill: #B4652E; }
+.anim-svg.s5 #tehWater { fill: #9D4E1D; }
+
+/* Teabag dip */
+.anim-svg #tehBag { transform: translateY(-48px); opacity: 0; transition: transform 0.7s ease, opacity 0.4s ease; }
+.anim-svg.s3 #tehBag { transform: translateY(0px); opacity: 1; }
+
+/* Sugar crystals */
+.anim-svg #tehSugar { opacity: 0; transition: opacity 0.45s ease, transform 0.6s ease; }
+.anim-svg.s4 #tehSugar { opacity: 1; }
+.anim-svg.s5 #tehSugar { opacity: 0; transform: translateY(8px); }
+
+/* Dekomposisi cake split */
+.anim-svg .cake-piece { transition: transform 0.6s cubic-bezier(.22,.61,.36,1), opacity 0.45s ease; }
+.anim-svg.s2 #ckP1 { transform: translate(-12px, -4px); }
+.anim-svg.s2 #ckP2 { transform: translate(0px, -10px); }
+.anim-svg.s2 #ckP3 { transform: translate(12px, -4px); }
+
+/* Von Neumann highlight stroke */
+.anim-svg .vn-box { transition: fill 0.35s ease, stroke 0.35s ease, stroke-width 0.35s ease; }
+.anim-svg.s1 #vnInput { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s2 #vnRam { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s3 #vnCu { fill: #FEF3C7; stroke: #D97706; stroke-width: 2.5; }
+.anim-svg.s4 #vnAlu { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s5 #vnOut { fill: #DCFCE7; stroke: #16A34A; stroke-width: 2.5; }
+
+/* Switchboard SVG in Bab 3 */
+.anim-svg .sw-knob { transition: transform 0.3s ease, fill 0.3s ease; }
+.anim-svg .sw-card { transition: fill 0.3s ease, stroke 0.3s ease; }
+
+@media (max-width: 720px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .card, .hero { padding: 20px 18px; }
+  .header-inner { padding: 10px 14px; }
+  .nav-tab { padding: 6px 10px; font-size: 13px; }
+  .rel-item { grid-template-columns: 1fr; gap: 4px; }
+  .bit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chapter-pager { flex-direction: column; align-items: stretch; }
+  .chapter-pager .btn { justify-content: center; }
+}
+
+/* ── Module 3 Specific Styles ── */
+.topo-stage {
+  background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.topo-stage svg { width: 100%; max-width: 420px; height: 220px; display: block; }
+.wire-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.wire-pin {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.wire-swatch {
+  width: 22px;
+  height: 54px;
+  border-radius: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+}
+.wire-pin .pin-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+.wire-pin .pin-name {
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* Subnet blocks strip */
+.subnet-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.sblock {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: 9px;
+  padding: 9px 10px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.sblock strong { display: block; color: var(--ink); font-family: var(--mono); font-size: 12.5px; }
+.sblock.active {
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  color: var(--accent-dark);
+}
+.sblock.active strong { color: var(--accent-dark); }
+
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.kv-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+.kv-card span { display: block; font-size: 11.5px; color: var(--muted); }
+.kv-card strong { display: block; font-size: 14.5px; font-family: var(--mono); color: var(--ink); margin-top: 2px; word-break: break-all; }
+
+/* Phishing simulator */
+.phish-msg {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 10px 0 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.phish-flag {
+  background: #FFFBEB;
+  border: 1px dashed #D97706;
+  border-radius: 5px;
+  padding: 1px 5px;
+  cursor: pointer;
+  color: #92400E;
+  font-weight: 600;
+  transition: all 0.16s ease;
+}
+.phish-flag:hover { background: #FEF3C7; }
+.phish-flag.found {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+  color: #991B1B;
+}
+.flag-list { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-soft); }
+.flag-list li { margin-bottom: 4px; }
+
+/* Password checker */
+.pw-meter {
+  height: 9px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.pw-meter > div {
+  height: 100%;
+  width: 0%;
+  background: #DC2626;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.pw-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 6px 12px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.pw-rule { color: var(--muted); }
+.pw-rule.ok { color: #166534; font-weight: 600; }
+
+/* Classification pills */
+.data-item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  margin-bottom: 8px;
+}
+.data-item-row .di-label { font-weight: 600; font-size: 14px; color: var(--ink); }
+.data-item-row .di-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.data-item-row .di-fb { width: 100%; font-size: 12.5px; margin-top: 2px; }
+
+/* SVG keyframe helpers for Module 3 animations */
+@keyframes pktMove {
+  0% { transform: translateX(0px); opacity: 0.9; }
+  50% { transform: translateX(26px); opacity: 1; }
+  100% { transform: translateX(0px); opacity: 0.9; }
+}
+.anim-svg .m3-box { transition: fill 0.3s ease, stroke 0.3s ease, stroke-width 0.3s ease; }
+.anim-svg.s1 #sjClient { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s2 #sjSwitch { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s3 #sjRouter { fill: #FEF3C7; stroke: #D97706; stroke-width: 2.5; }
+.anim-svg.s4 #sjFw { fill: #FEE2E2; stroke: #DC2626; stroke-width: 2.5; }
+.anim-svg.s5 #sjServer { fill: #DCFCE7; stroke: #16A34A; stroke-width: 2.5; }
+
+.anim-svg.s1 #dnsUser { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s2 #dnsIsp { fill: #E0F2FE; stroke: #0284C7; stroke-width: 2.5; }
+.anim-svg.s3 #dnsSrv { fill: #FEF3C7; stroke: #D97706; stroke-width: 2.5; }
+.anim-svg.s4 #dnsWeb { fill: #DCFCE7; stroke: #16A34A; stroke-width: 2.5; }
+
+.anim-svg.s1 #ly4 { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s2 #ly3 { fill: #E0F2FE; stroke: #0284C7; stroke-width: 2.5; }
+.anim-svg.s3 #ly2 { fill: #FEF3C7; stroke: #D97706; stroke-width: 2.5; }
+.anim-svg.s4 #ly1 { fill: #DCFCE7; stroke: #16A34A; stroke-width: 2.5; }
+
+.anim-svg.s1 #dpCable { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s2 #dpDhcp { fill: #E0F2FE; stroke: #0284C7; stroke-width: 2.5; }
+.anim-svg.s3 #dpLoop { fill: #FEF3C7; stroke: #D97706; stroke-width: 2.5; }
+.anim-svg.s4 #dpGw { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s5 #dpNet { fill: #DCFCE7; stroke: #16A34A; stroke-width: 2.5; }
+
+.anim-svg.s1 #secPhish { fill: #FEF2F2; stroke: #DC2626; stroke-width: 2.5; }
+.anim-svg.s2 #secHttps { fill: #DCFCE7; stroke: #16A34A; stroke-width: 2.5; }
+.anim-svg.s3 #secPw { fill: #CCFBF1; stroke: #0F766E; stroke-width: 2.5; }
+.anim-svg.s4 #sec2fa { fill: #E0F2FE; stroke: #0284C7; stroke-width: 2.5; }
+
+.group-tag {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+}
+.group-tag.dasar { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent-tint); }
+.group-tag.lanjut { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+
+@media (max-width: 720px) {
+  .wire-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .data-item-row { flex-direction: column; align-items: flex-start; }
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-title">Modul 3: Jaringan Komputer dan Keamanan Digital</div>
+      <div class="brand-meta" data-bind="metaLine">Informatika Kelas X (Fase E) · MAN Kendal · Semester Genap 2026/2027</div>
+    </div>
+    <nav class="nav-tabs" aria-label="Navigasi Modul">
+      <button type="button" class="nav-tab active" data-page="home">Beranda</button>
+      <button type="button" class="nav-tab" data-page="bab1">Bab 1</button>
+      <button type="button" class="nav-tab" data-page="bab2">Bab 2</button>
+      <button type="button" class="nav-tab" data-page="bab3">Bab 3</button>
+      <button type="button" class="nav-tab" data-page="evaluasi">Evaluasi</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- ═══════════════ BERANDA ═══════════════ -->
+<section class="page" id="p-home">
+  <div class="hero">
+    <span class="eyebrow">Informatika Kelas X (Fase E) · <span data-bind="sekolah">MAN Kendal</span></span>
+    <h1>Modul 3: Jaringan Komputer dan Keamanan Digital</h1>
+    <p class="lead">Buku pegangan interaktif untuk memahami bagaimana perangkat saling terhubung, bagaimana alamat IP dan protokol bekerja, serta bagaimana menjaga akun dan privasimu tetap aman di ruang digital.</p>
+    <p class="muted" style="margin-top:10px">Semester <b data-bind="semester">Genap</b> <b data-bind="tahunAjaran">2026/2027</b> · Setiap konsep disertai analogi kehidupan sehari-hari, animasi langkah demi langkah, dan simulator langsung di dalam bab.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+      <button type="button" class="btn primary" data-page="bab1">Mulai dari Bab 1 →</button>
+      <button type="button" class="btn ghost" data-page="evaluasi">Langsung ke Evaluasi</button>
+    </div>
+    <div class="progress-row">
+      <span id="homeAnimProg">Animasi selesai diputar: 0 dari 7</span>
+      <div style="flex:1;min-width:140px;max-width:260px">
+        <div class="pbar" style="margin:0"><div id="homeAnimBar"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <button type="button" class="chapter-link-card" data-page="bab1">
+      <div>
+        <span class="sec-badge">Bab 1 · Dasar Jaringan</span>
+        <h3>Dasar Jaringan dan Internet</h3>
+        <p>Manfaat dan komponen jaringan, IP &amp; MAC address, perbedaan LAN vs internet, ISP/DNS, jenis jaringan, dan 6 topologi jaringan.</p>
+      </div>
+      <span class="chapter-link-footer">3 animasi + lab topologi &amp; mesh →</span>
+    </button>
+
+    <button type="button" class="chapter-link-card" data-page="bab2">
+      <div>
+        <span class="sec-badge">Bab 2 · Koneksi &amp; IP</span>
+        <h3>Koneksi dan Konfigurasi Jaringan</h3>
+        <p>Kabel UTP/T568B, serat optik, Wi-Fi 2,4/5 GHz, langkah troubleshooting, IPv4/subnetting, IPv6, TCP/IP vs OSI, dan port protokol.</p>
+      </div>
+      <span class="chapter-link-footer">3 animasi + kabel T568B &amp; subnet →</span>
+    </button>
+
+    <button type="button" class="chapter-link-card" data-page="bab3">
+      <div>
+        <span class="sec-badge">Bab 3 · Keamanan</span>
+        <h3>Keamanan Digital</h3>
+        <p>Tingkat privasi data, phishing, malware, saring sebelum berbagi, kata sandi kuat, 2FA, keamanan Wi-Fi (WPA3/WPA2), dan lapisan pengaman.</p>
+      </div>
+      <span class="chapter-link-footer">1 animasi + detektor phishing &amp; sandi →</span>
+    </button>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <span class="sec-badge">Peta Animasi &amp; Praktik</span>
+    <h2>Daftar Animasi Interaktif dalam Modul Ini</h2>
+    <p class="muted">Semua animasi tertanam langsung di dalam bab masing-masing. Tekan <b>Play</b> pada tiap animasi untuk mencatat progres belajarmu.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Lokasi</th><th>Judul Animasi</th><th>Konsep yang Dipelajari</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bab 1 · 1.1</td><td>Perjalanan Surat Antarkota</td><td>Klien, Switch (LAN), Router (antarjaringan), Firewall, dan Server</td></tr>
+          <tr><td>Bab 1 · 1.2</td><td>Buku Kontak DNS</td><td>Cara DNS menerjemahkan <code>kemenag.go.id</code> menjadi alamat IP lewat ISP</td></tr>
+          <tr><td>Bab 1 · 1.3</td><td>Jabat Tangan Mesh (5 Komputer)</td><td>Rumus <code>n × (n − 1) ÷ 2 = 10</code> kabel pada topologi mesh penuh</td></tr>
+          <tr><td>Bab 2 · 2.2</td><td>Antrean DHCP &amp; Cek Gangguan</td><td>Alur sambung kabel, IP otomatis DHCP, <code>ping 127.0.0.1</code>, gateway, situs</td></tr>
+          <tr><td>Bab 2 · 2.3</td><td>Membagi Gang 256 Nomor (<code>/26</code>)</td><td>Pembentukan 4 blok <code>/26</code> untuk mencari network &amp; broadcast <code>192.168.1.100/26</code></td></tr>
+          <tr><td>Bab 2 · 2.4</td><td>Mengemas Paket (4 Lapisan TCP/IP)</td><td>Aplikasi → Transport → Internet → Akses Jaringan</td></tr>
+          <tr><td>Bab 3 · 3.2</td><td>Surat Tersegel &amp; Kunci Ganda (2FA)</td><td>Menangkal phishing dengan cek HTTPS, sandi kuat, dan 2FA</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ BAB 1 ═══════════════ -->
+<section class="page" id="p-bab1" hidden>
+  <div class="card">
+    <span class="sec-badge">Bab 1 · Dasar Jaringan dan Internet</span>
+    <h1>Dasar Jaringan dan Internet</h1>
+    <p>Bab ini membahas bagaimana perangkat saling terhubung untuk bertukar data dan berbagi sumber daya, perbedaan jaringan lokal (LAN) dengan internet, peran ISP dan DNS, serta bentuk susunan (topologi) jaringan.</p>
+  </div>
+
+  <!-- 1.1 -->
+  <div class="card">
+    <h2>1.1 Jaringan Komputer</h2>
+    <p><b>Jaringan komputer</b> adalah dua perangkat atau lebih yang saling terhubung untuk bertukar data dan berbagi sumber daya.</p>
+    <div class="analogi-note"><b>Analogi utama:</b> seperti jalan antarrumah di satu kampung—karena ada jalan, warga bisa saling berkunjung dan mengirim barang.</div>
+
+    <h3>Manfaat Jaringan</h3>
+    <ul style="margin:6px 0 12px;color:var(--ink-soft)">
+      <li>Mengirim tugas dari ponsel ke laptop tanpa flashdisk.</li>
+      <li>Satu printer dipakai bersama seluruh laboratorium.</li>
+      <li>Satu sambungan internet dibagi untuk satu rumah.</li>
+      <li>Panggilan video dengan keluarga yang tinggal jauh.</li>
+    </ul>
+    <details class="more-analogi">
+      <summary>Lihat analogi untuk setiap manfaat jaringan</summary>
+      <ul>
+        <li><b>Kirim tanpa flashdisk:</b> mengoper buku ke teman sebangku tanpa harus keluar kelas.</li>
+        <li><b>Satu printer bersama:</b> satu sumur yang dipakai bersama warga satu RT.</li>
+        <li><b>Berbagi internet:</b> satu pipa air utama yang dibagi ke beberapa keran.</li>
+        <li><b>Panggilan video:</b> jendela yang tembus ke rumah lain.</li>
+      </ul>
+    </details>
+
+    <h3>Komponen Utama Jaringan</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Komponen &amp; Contoh</th><th>Tugas Utama</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Komputer atau ponsel</td><td>Mengirim dan menerima data</td></tr>
+          <tr><td>Switch (di laboratorium)</td><td>Meneruskan data ke perangkat tujuan dalam satu LAN</td></tr>
+          <tr><td>Router (di rumah)</td><td>Meneruskan data antarjaringan (LAN ↔ internet)</td></tr>
+          <tr><td>Access point (di perpustakaan)</td><td>Menghubungkan perangkat nirkabel lewat Wi-Fi</td></tr>
+          <tr><td>Server (server soal ujian)</td><td>Menyediakan layanan bagi banyak perangkat sekaligus</td></tr>
+          <tr><td>Klien (laptop peserta ujian)</td><td>Meminta dan menerima layanan dari server</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi untuk komponen utama jaringan</summary>
+      <ul>
+        <li><b>Komputer/ponsel:</b> orang yang menulis dan membaca surat.</li>
+        <li><b>Switch:</b> petugas yang membagikan surat tepat ke kamar tujuan di asrama.</li>
+        <li><b>Router:</b> kantor pos yang mengirim surat ke kota lain.</li>
+        <li><b>Access point:</b> pintu tanpa kabel menuju gedung jaringan.</li>
+        <li><b>Server:</b> pelayan kantin yang melayani pesanan.</li>
+        <li><b>Klien:</b> pembeli yang memesan makanan.</li>
+      </ul>
+    </details>
+
+    <h3>Protokol, Alamat IP, dan MAC Address</h3>
+    <div class="grid-3">
+      <div class="mini-card">
+        <h4>Protokol</h4>
+        <p>Aturan komunikasi antarperangkat, misalnya <code>HTTPS</code> untuk membuka situs secara aman. <em>(Seperti tata cara bertelepon.)</em></p>
+      </div>
+      <div class="mini-card">
+        <h4>Alamat IP</h4>
+        <p>Penanda perangkat di jaringan, misalnya <code>192.168.1.10</code>. <em>(Seperti nomor rumah agar kurir tahu tujuan.)</em></p>
+      </div>
+      <div class="mini-card">
+        <h4>MAC Address</h4>
+        <p>Identitas fisik kartu jaringan, misalnya <code>00:1A:2B:3C:4D:5E</code>. <em>(Seperti nomor rangka motor; di ponsel dapat diacak demi privasi.)</em></p>
+      </div>
+    </div>
+
+    <h3>Perangkat Jaringan Lainnya</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Perangkat</th><th>Fungsi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>NIC (kartu jaringan)</td><td>Membuat komputer dapat tersambung ke jaringan</td></tr>
+          <tr><td>Modem</td><td>Menghubungkan jaringan rumah ke jalur penyedia internet (ISP)</td></tr>
+          <tr><td>Hub</td><td>Meneruskan data ke semua port tanpa memilih tujuan</td></tr>
+          <tr><td>Repeater</td><td>Menguatkan sinyal agar menjangkau jarak lebih jauh</td></tr>
+          <tr><td>Bridge</td><td>Menghubungkan dua bagian jaringan lokal (segmen LAN)</td></tr>
+          <tr><td>Firewall</td><td>Menyaring lalu lintas data masuk/keluar sesuai aturan keamanan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="more-analogi">
+      <summary>Lihat analogi untuk perangkat jaringan lainnya</summary>
+      <ul>
+        <li><b>NIC:</b> kotak surat di depan rumah.</li>
+        <li><b>Modem:</b> penerjemah antara dua bahasa berbeda.</li>
+        <li><b>Hub:</b> pengumuman yang terdengar oleh semua orang.</li>
+        <li><b>Repeater:</b> orang di tengah barisan yang meneruskan teriakan.</li>
+        <li><b>Bridge:</b> jembatan yang menghubungkan dua sisi kampung.</li>
+        <li><b>Firewall:</b> satpam gerbang yang memeriksa setiap tamu.</li>
+      </ul>
+    </details>
+
+    <div id="anim_surat_jaringan"></div>
+  </div>
+
+  <!-- 1.2 -->
+  <div class="card">
+    <h2>1.2 LAN dan Internet</h2>
+    <p><b>LAN</b> (<em>Local Area Network</em>) adalah jaringan berjangkauan terbatas seperti di laboratorium madrasah. <b>Internet</b> adalah jaringan global yang menghubungkan jutaan jaringan di seluruh dunia.</p>
+    <div class="analogi-note"><b>Analogi:</b> LAN seperti pengeras suara madrasah yang hanya terdengar di lingkungan sekolah; internet seperti seluruh jalan di dunia yang tersambung dari gang kecil hingga jalan raya.</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aspek Perbedaan</th><th>LAN</th><th>Internet</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Jangkauan</td><td>Satu ruang atau satu gedung</td><td>Seluruh dunia (global)</td></tr>
+          <tr><td>Pengelola</td><td>Pemilik setempat (mis. madrasah)</td><td>Banyak pihak di berbagai negara</td></tr>
+          <tr><td>Contoh aktivitas</td><td>Mencetak ke printer laboratorium</td><td>Menonton video daring / mengirim surel ke luar negeri</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-callout">
+      <b>Jika internet terputus:</b> LAN tetap dapat dipakai untuk berbagi berkas di laboratorium—seperti jalan keluar kompleks ditutup, tetapi kamu masih bisa berkunjung ke rumah tetangga.
+    </div>
+
+    <h3>Penyedia Internet (ISP), DNS, dan Layanan Web</h3>
+    <div class="grid-3">
+      <div class="mini-card">
+        <h4>ISP</h4>
+        <p>Penyedia layanan internet yang menyambungkan rumah atau sekolah ke internet. <em>(Seperti perusahaan air yang memasang pipa.)</em></p>
+      </div>
+      <div class="mini-card">
+        <h4>DNS</h4>
+        <p>Menerjemahkan nama situs seperti <code>kemenag.go.id</code> menjadi alamat IP. <em>(Seperti daftar kontak di ponsel.)</em></p>
+      </div>
+      <div class="mini-card">
+        <h4>Web vs Surel</h4>
+        <p>Web hanyalah salah satu layanan di internet, sama seperti surel. <em>(Internet adalah jalan; web dan surel adalah kendaraannya.)</em></p>
+      </div>
+    </div>
+
+    <div id="anim_dns"></div>
+
+    <h3>Jenis Jaringan Berdasarkan Jangkauan</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Jenis</th><th>Jangkauan &amp; Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>PAN</td><td>Sekitar tubuh: ponsel yang terhubung ke jam pintar</td></tr>
+          <tr><td>LAN</td><td>Satu ruang atau gedung: jaringan laboratorium komputer</td></tr>
+          <tr><td>MAN</td><td>Satu kota: jaringan antarkantor pemerintah daerah</td></tr>
+          <tr><td>WAN</td><td>Antarkota atau antarnegara: jaringan bank nasional</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:-6px"><b>Catatan:</b> dalam istilah jaringan, <b>MAN</b> berarti <em>Metropolitan Area Network</em>, bukan Madrasah Aliyah Negeri.</p>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi PAN, LAN, MAN, WAN dan model hubungan antarkomputer</summary>
+      <ul>
+        <li><b>PAN:</b> obrolan dengan teman sebangku.</li>
+        <li><b>LAN:</b> pengumuman di satu lingkungan sekolah.</li>
+        <li><b>MAN:</b> angkutan kota (dalam satu kota).</li>
+        <li><b>WAN:</b> penerbangan antarpulau.</li>
+        <li><b>Client-server:</b> ada server pusat yang melayani klien (seperti perpustakaan dengan petugas yang melayani peminjam).</li>
+        <li><b>Peer-to-peer:</b> setiap komputer setara dan saling berbagi (seperti teman sekelas saling meminjamkan catatan).</li>
+      </ul>
+    </details>
+
+    <h3>Hubungan Antarkomputer</h3>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>Client-Server</h4>
+        <p>Ada server pusat yang menyimpan sumber daya dan melayani permintaan banyak klien secara terpusat.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Peer-to-Peer (P2P)</h4>
+        <p>Setiap komputer berkedudukan setara sehingga dapat saling meminta dan berbagi berkas secara langsung.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.3 -->
+  <div class="card">
+    <h2>1.3 Topologi Jaringan</h2>
+    <p><b>Topologi</b> adalah bentuk susunan hubungan fisik maupun logis antarperangkat di dalam jaringan—ibarat denah jalan yang menghubungkan rumah-rumah.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Topologi</th><th>Susunan</th><th>Kelebihan</th><th>Kekurangan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bus</td><td>Semua perangkat pada satu kabel utama</td><td>Hemat kabel</td><td>Jika kabel utama putus, seluruh jaringan terganggu</td></tr>
+          <tr><td>Ring</td><td>Perangkat membentuk lingkaran tertutup</td><td>Giliran kirim data teratur</td><td>Satu titik putus dapat mengganggu lingkaran tunggal</td></tr>
+          <tr><td>Star</td><td>Semua perangkat terhubung ke switch pusat</td><td>Satu kabel rusak tidak mengganggu perangkat lain</td><td>Jika switch pusat rusak, semua ikut terputus</td></tr>
+          <tr><td>Tree</td><td>Beberapa topologi star yang disusun bertingkat</td><td>Mudah diperluas</td><td>Cabang bergantung penuh pada titik induknya</td></tr>
+          <tr><td>Mesh</td><td>Perangkat saling terhubung langsung satu sama lain</td><td>Banyak jalur cadangan (andal)</td><td>Biaya mahal dan instalasi rumit</td></tr>
+          <tr><td>Hybrid</td><td>Gabungan dua atau lebih topologi</td><td>Fleksibel sesuai kebutuhan lokasi</td><td>Perancangan dan perawatan lebih rumit</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi sehari-hari untuk 6 topologi</summary>
+      <ul>
+        <li><b>Bus:</b> rumah-rumah di sepanjang satu jalan lurus.</li>
+        <li><b>Ring:</b> peserta arisan yang mendapat giliran melingkar.</li>
+        <li><b>Star:</b> roda sepeda dengan jari-jari mengarah ke poros tengah.</li>
+        <li><b>Tree:</b> struktur organisasi madrasah.</li>
+        <li><b>Mesh:</b> kota dengan banyak jalan alternatif.</li>
+        <li><b>Hybrid:</b> kota yang memiliki gang, jalan raya, dan bundaran sekaligus.</li>
+      </ul>
+    </details>
+
+    <div class="info-callout">
+      <b>Di laboratorium sekolah, topologi <em>star</em> paling umum digunakan.</b> Sedangkan pada <b>mesh penuh</b>, jumlah sambungan kabel = <code>n × (n − 1) ÷ 2</code>. Untuk 5 komputer: <code>5 × 4 ÷ 2 = 10 kabel</code>.
+    </div>
+
+    <!-- Lab Interaktif Topologi & Mesh -->
+    <div class="lab-box">
+      <p class="lab-title">🧪 Lab Interaktif: Penjelajah Topologi &amp; Kalkulator Mesh Penuh</p>
+      <p class="small">Pilih salah satu topologi untuk melihat bentuk sambungannya, atau ubah jumlah komputer (<code>n</code>) untuk menghitung kebutuhan kabel mesh penuh.</p>
+      <div class="lab-controls" id="topoBtns">
+        <button type="button" class="pill-btn active" data-topo="star">Star</button>
+        <button type="button" class="pill-btn" data-topo="bus">Bus</button>
+        <button type="button" class="pill-btn" data-topo="ring">Ring</button>
+        <button type="button" class="pill-btn" data-topo="tree">Tree</button>
+        <button type="button" class="pill-btn" data-topo="mesh">Mesh</button>
+        <button type="button" class="pill-btn" data-topo="hybrid">Hybrid</button>
+      </div>
+      <div class="topo-stage">
+        <svg id="topoSvg" viewBox="0 0 420 220" role="img" aria-label="Diagram topologi jaringan"></svg>
+        <div id="topoCaption" class="small" style="text-align:center;color:var(--ink)"></div>
+      </div>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <label for="meshN" class="small" style="font-weight:600;color:var(--ink)">Hitung kabel Mesh penuh, n =</label>
+          <input type="number" id="meshN" min="2" max="15" value="5" style="width:74px">
+          <span class="small">komputer</span>
+        </div>
+        <div id="meshOut" style="font-family:var(--mono);font-size:14px;font-weight:700;color:var(--accent-dark)">5 × 4 ÷ 2 = 10 kabel</div>
+      </div>
+    </div>
+
+    <div id="anim_mesh"></div>
+  </div>
+
+  <div class="chapter-pager">
+    <button type="button" class="btn ghost" data-page="home">← Beranda</button>
+    <button type="button" class="btn primary" data-page="bab2">Lanjut ke Bab 2: Koneksi &amp; Konfigurasi →</button>
+  </div>
+</section>
+
+<!-- ═══════════════ BAB 2 ═══════════════ -->
+<section class="page" id="p-bab2" hidden>
+  <div class="card">
+    <span class="sec-badge">Bab 2 · Koneksi dan Konfigurasi Jaringan</span>
+    <h1>Koneksi dan Konfigurasi Jaringan</h1>
+    <p>Bab ini membahas pilihan media kabel dan nirkabel, urutan warna kabel T568B, langkah menyambungkan serta memeriksa gangguan jaringan, perhitungan IPv4 dan subnetting, pengenalan IPv6, serta model lapisan TCP/IP dan OSI.</p>
+  </div>
+
+  <!-- 2.1 -->
+  <div class="card">
+    <h2>2.1 Media dan Teknologi Koneksi</h2>
+    <p>Koneksi kabel memakai media fisik untuk menghantarkan sinyal listrik atau cahaya, sedangkan koneksi nirkabel memakai gelombang radio melalui udara.</p>
+    <div class="analogi-note"><b>Analogi:</b> kabel seperti berbicara lewat telepon kaleng yang diikat benang, sedangkan nirkabel seperti memanggil teman lewat udara.</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Media &amp; Contoh</th><th>Penjelasan Teknis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Kabel UTP (laboratorium)</td><td>Kawat tembaga berpasangan yang dipilin, umumnya maksimal 100 meter</td></tr>
+          <tr><td>Konektor RJ45</td><td>Ujung penghubung kabel UTP ke port jaringan</td></tr>
+          <tr><td>Serat optik (antarkota)</td><td>Mengirim data berupa cahaya; sangat cepat dan tahan gangguan listrik</td></tr>
+          <tr><td>Wi-Fi (rumah / sekolah)</td><td>Gelombang radio untuk jangkauan satu rumah atau beberapa ruang</td></tr>
+          <tr><td>Bluetooth (earphone)</td><td>Gelombang radio jarak dekat, umumnya sekitar 10 meter</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>Pita Wi-Fi 2,4 GHz vs 5 GHz</h4>
+        <p><b>2,4 GHz</b> menjangkau lebih jauh (seperti bunyi bedug yang rendah), sedangkan <b>5 GHz</b> biasanya lebih cepat namun jangkauannya lebih pendek (seperti peluit bernada tinggi).</p>
+      </div>
+      <div class="mini-card">
+        <h4>Jenis Kabel Lainnya</h4>
+        <p><b>Koaksial</b> (satu inti tembaga berpelindung, mis. antena TV). <b>UTP Cat5e/Cat6</b> (Cat6 meredam gangguan lebih baik). <b>Serat optik</b> <em>single-mode</em> (jarak sangat jauh) vs <em>multi-mode</em> (jarak lebih pendek).</p>
+      </div>
+    </div>
+
+    <h3>Urutan Warna Kabel T568B (Pin 1–8) &amp; Jenis Kabel UTP</h3>
+    <p>Kabel <b>straight</b> memakai urutan warna sama di kedua ujung (misalnya komputer ke switch). Kabel <b>crossover</b> memakai T568A di satu ujung dan T568B di ujung lain (dahulu untuk komputer ke komputer). Banyak perangkat modern sudah menyesuaikan jalur otomatis.</p>
+
+    <div class="lab-box">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+        <p class="lab-title" style="margin:0">🧪 Visual Urutan Warna Pin 1–8</p>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="pill-btn active" id="wireBBtn">T568B (Standar)</button>
+          <button type="button" class="pill-btn" id="wireABtn">T568A (Pasangan Crossover)</button>
+        </div>
+      </div>
+      <div class="wire-grid" id="wireGrid"></div>
+      <p class="small" id="wireNote" style="margin:4px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi media koneksi dan straight vs crossover</summary>
+      <ul>
+        <li><b>Kabel UTP:</b> jalan kampung yang pasti arahnya tetapi terbatas panjangnya.</li>
+        <li><b>RJ45:</b> steker yang pas dengan stopkontaknya.</li>
+        <li><b>Serat optik:</b> mengirim sandi lewat kedipan senter yang sangat cepat.</li>
+        <li><b>Straight vs Crossover:</b> straight mengoper bola ke nomor punggung sama; crossover menukar jalur kirim dan terima agar mulut bertemu telinga.</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- 2.2 -->
+  <div class="card">
+    <h2>2.2 Memilih dan Menyambungkan Jaringan</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aspek</th><th>Kabel</th><th>Nirkabel (Wi-Fi)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Kecepatan &amp; stabilitas</td><td>Umumnya lebih stabil</td><td>Bergantung kualitas dan hambatan sinyal</td></tr>
+          <tr><td>Mobilitas</td><td>Terbatas oleh panjang kabel</td><td>Bebas bergerak di area jangkauan</td></tr>
+          <tr><td>Keamanan fisik</td><td>Perlu akses fisik untuk menyambung</td><td>Sinyal dapat tertangkap dari luar ruangan</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3">
+      <div class="mini-card">
+        <h4>Ruang Ujian → Kabel</h4>
+        <p>Butuh kestabilan tinggi agar sambungan tidak putus di tengah ujian. <em>(Jalur khusus bus.)</em></p>
+      </div>
+      <div class="mini-card">
+        <h4>Perpustakaan → Wi-Fi</h4>
+        <p>Banyak ponsel dan laptop siswa yang berpindah-pindah tempat. <em>(Tikar lesehan.)</em></p>
+      </div>
+      <div class="mini-card">
+        <h4>Ruang TU → Kabel</h4>
+        <p>Komputer meja jarang dipindahkan dan mengolah berkas penting. <em>(Lemari arsip tetap.)</em></p>
+      </div>
+    </div>
+
+    <h3>Prosedur Koneksi &amp; Berbagi</h3>
+    <ul style="margin:6px 0 12px;color:var(--ink-soft)">
+      <li><b>Menyambungkan Wi-Fi:</b> aktifkan Wi-Fi → pilih nama jaringan (<code>SSID</code>) → masukkan kata sandi → uji koneksi.</li>
+      <li><b>Menyambungkan kabel:</b> colokkan kabel → periksa lampu indikator port → tunggu alamat IP diberikan otomatis oleh <code>DHCP</code>.</li>
+      <li><b>Berbagi berkas dan printer:</b> buat folder khusus → atur hak baca/ubah → aktifkan berbagi <em>(meminjamkan satu rak, bukan seluruh lemari)</em>.</li>
+    </ul>
+
+    <h3>Mencari Gangguan Jaringan (Troubleshooting)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Langkah / Perintah</th><th>Kegunaan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Periksa kabel &amp; lampu port</td><td>Memastikan sambungan fisik benar-benar terpasang</td></tr>
+          <tr><td><code>ipconfig</code> (Windows)</td><td>Melihat alamat IP, subnet mask, dan default gateway perangkat sendiri</td></tr>
+          <tr><td><code>ping 127.0.0.1</code></td><td>Menguji fungsi jaringan di komputer sendiri (loopback)</td></tr>
+          <tr><td><code>ping</code> ke alamat gateway</td><td>Menguji jalur dari komputer menuju router lokal</td></tr>
+          <tr><td><code>ping</code> ke situs internet</td><td>Menguji resolusi nama (DNS) dan jalur keluar ke internet</td></tr>
+          <tr><td><code>tracert</code></td><td>Melihat deretan titik (hop) yang dilewati paket data</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn-callout">
+      <b>Catatan penting:</b> sebagian perangkat memang menolak <code>ping</code>, jadi tidak ada balasan belum tentu berarti rusak. Jika alamat komputer diawali <code>169.254.x.x</code>, artinya perangkat <b>tidak berhasil mendapat IP dari server DHCP</b>.
+    </div>
+
+    <div id="anim_dhcp_ping"></div>
+  </div>
+
+  <!-- 2.3 -->
+  <div class="card">
+    <h2>2.3 Alamat IP dan Perhitungan Subnet</h2>
+    <h3>IPv4, Biner, dan Kelas IP</h3>
+    <p><b>IPv4</b> berukuran <b>32 bit</b> dan ditulis sebagai empat angka <code>0–255</code>, misalnya <code>192.168.1.10</code> (dalam biner: <code>11000000.10101000.00000001.00001010</code>). Alamat IP terbagi menjadi bagian <b>network</b> (nama jalan) dan <b>host</b> (nomor rumah).</p>
+    <div class="analogi-note"><b>Konversi biner ke desimal:</b> jumlahkan bobot posisi <code>128, 64, 32, 16, 8, 4, 2, 1</code> yang bernilai <code>1</code>. Contoh: <code>11000000 = 128 + 64 = 192</code>.</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Kelas</th><th>Angka Oktet Pertama</th><th>Subnet Mask Bawaan</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Kelas A</td><td><code>1–126</code></td><td><code>255.0.0.0</code></td><td>Jaringan sangat besar</td></tr>
+          <tr><td>Kelas B</td><td><code>128–191</code></td><td><code>255.255.0.0</code></td><td>Jaringan skala menengah</td></tr>
+          <tr><td>Kelas C</td><td><code>192–223</code></td><td><code>255.255.255.0</code></td><td>Jaringan lokal kecil / kompleks</td></tr>
+          <tr><td>Kelas D</td><td><code>224–239</code></td><td>—</td><td>Untuk siaran grup (multicast)</td></tr>
+          <tr><td>Kelas E</td><td><code>240–255</code></td><td>—</td><td>Cadangan / riset</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:-6px">Angka <code>127</code> dipakai untuk <b>loopback</b> (mis. <code>127.0.0.1</code>—seperti mengirim pesan ke diri sendiri). Sistem kelas kini telah digantikan <b>CIDR</b>, namun tetap penting untuk dipahami.</p>
+
+    <h3>Jenis Alamat IP, NAT, dan Gateway</h3>
+    <ul style="margin:6px 0 12px;color:var(--ink-soft)">
+      <li><b>Privat:</b> <code>10.0.0.0–10.255.255.255</code>, <code>172.16.0.0–172.31.255.255</code>, dan <code>192.168.0.0–192.168.255.255</code> (ibarat nomor kamar di dalam asrama).</li>
+      <li><b>Publik:</b> dikenali langsung di internet (ibarat alamat gedung asrama).</li>
+      <li><b>Statis vs Dinamis:</b> statis diatur tetap misalnya untuk printer (kursi bernama); dinamis dibagi otomatis oleh DHCP (kursi bebas saat datang).</li>
+      <li><b>NAT &amp; Gateway:</b> <b>NAT</b> membuat banyak perangkat berbagi satu IP publik (satu nomor telepon kantor dengan banyak sambungan dalam). <b>Gateway</b> adalah pintu keluar jaringan lokal, biasanya alamat router.</li>
+    </ul>
+
+    <h3>Subnet Mask &amp; Rumus Host</h3>
+    <p>Penulisan prefiks <code>/24</code> berarti 24 bit pertama adalah bagian network (<code>255.255.255.0</code>). Rumus host yang dapat dipakai: <code>2^(32 − prefiks) − 2</code>. Dikurangi 2 karena dua alamat dipakai untuk <b>network</b> (nama jalan) dan <b>broadcast</b> (pengeras suara untuk semua rumah).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Prefiks</th><th>Subnet Mask</th><th>Ukuran Blok</th><th>Host Usable</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/24</code></td><td><code>255.255.255.0</code></td><td>256</td><td>254</td></tr>
+          <tr><td><code>/25</code></td><td><code>255.255.255.128</code></td><td>128</td><td>126</td></tr>
+          <tr><td><code>/26</code></td><td><code>255.255.255.192</code></td><td>64</td><td>62</td></tr>
+          <tr><td><code>/27</code></td><td><code>255.255.255.224</code></td><td>32</td><td>30</td></tr>
+          <tr><td><code>/28</code></td><td><code>255.255.255.240</code></td><td>16</td><td>14</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="anim_subnet"></div>
+
+    <!-- Lab Kalkulator Subnet Interaktif -->
+    <div class="lab-box">
+      <p class="lab-title">🧪 Lab Interaktif: Kalkulator Subnet IPv4 (<code>/24</code> – <code>/28</code>)</p>
+      <p class="small">Uji contoh buku (<code>192.168.1.100/26</code>), latihan buku (<code>192.168.10.200/27</code>), atau masukkan alamat IP sendiri.</p>
+      <div class="lab-controls">
+        <input type="text" id="subIp" value="192.168.1.100" aria-label="Alamat IPv4" style="width:165px">
+        <select id="subPrefix" aria-label="Prefiks CIDR">
+          <option value="24">/24</option>
+          <option value="25">/25</option>
+          <option value="26" selected>/26</option>
+          <option value="27">/27</option>
+          <option value="28">/28</option>
+        </select>
+        <button type="button" class="btn primary sm" id="calcSubBtn">Hitung Subnet</button>
+        <button type="button" class="btn ghost sm" onclick="presetSubnet('192.168.1.100',26)">Contoh /26</button>
+        <button type="button" class="btn ghost sm" onclick="presetSubnet('192.168.10.200',27)">Latihan /27</button>
+        <button type="button" class="btn ghost sm" onclick="presetSubnet('192.168.1.10',24)">Default /24</button>
+      </div>
+      <div id="subErr" class="small" style="color:var(--danger);min-height:16px"></div>
+      <div class="kv-grid" id="subResults"></div>
+      <div class="subnet-blocks" id="subBlocks"></div>
+    </div>
+
+    <div class="info-callout">
+      <b>IPv6 (128 bit):</b> ditulis dalam heksadesimal, misalnya <code>2001:db8::1</code>. Dibuat karena kapasitas IPv4 (~4,3 miliar alamat) tidak lagi mencukupi—ibarat nomor telepon diperpanjang karena pelanggan terus bertambah.
+    </div>
+  </div>
+
+  <!-- 2.4 -->
+  <div class="card">
+    <h2>2.4 Protokol dan Model Lapisan</h2>
+    <p>Pengiriman data di jaringan dibagi ke dalam beberapa lapisan tugas agar terstruktur—ibarat mengirim paket yang melibatkan penulis, pengemas, kurir, dan jalan raya.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Lapisan TCP/IP</th><th>Tugas Utama</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Aplikasi</td><td>Menyediakan layanan langsung untuk pengguna</td><td>HTTPS, DNS, SMTP</td></tr>
+          <tr><td>Transport</td><td>Mengatur pengiriman antaraplikasi</td><td>TCP, UDP</td></tr>
+          <tr><td>Internet</td><td>Pengalamatan logis dan penentuan rute</td><td>IP</td></tr>
+          <tr><td>Akses jaringan</td><td>Mengirim data melalui media fisik/radio</td><td>Ethernet, Wi-Fi</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><b>Model OSI (7 lapisan):</b> Physical → Data Link → Network → Transport → Session → Presentation → Application <em>(seperti tujuh pos pemeriksaan berurutan)</em>.</p>
+    <p><b>TCP vs UDP:</b> <b>TCP</b> memastikan data tiba lengkap dan urut (seperti paket dengan tanda terima). <b>UDP</b> lebih ringan dan cepat tanpa jaminan tersebut (seperti siaran radio).</p>
+
+    <h3>Protokol dan Nomor Port Umum</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Protokol (Port)</th><th>Kegunaan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HTTP (<code>80</code>) &amp; HTTPS (<code>443</code>)</td><td>Membuka situs web; HTTPS terenkripsi (kartu pos vs surat tersegel)</td></tr>
+          <tr><td>DNS (<code>53</code>)</td><td>Menerjemahkan nama situs menjadi alamat IP</td></tr>
+          <tr><td>DHCP (<code>67</code> &amp; <code>68</code>)</td><td>Membagikan alamat IP secara otomatis kepada perangkat</td></tr>
+          <tr><td>SMTP (<code>25</code>)</td><td>Mengirim surat elektronik (surel)</td></tr>
+          <tr><td>FTP (<code>21</code>)</td><td>Memindahkan berkas antarkomputer</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="analogi-note"><b>Analogi port:</b> jika alamat IP adalah <b>alamat gedung</b>, maka nomor port adalah <b>nomor loket layanan</b> di dalam gedung tersebut.</div>
+
+    <div id="anim_tcpip"></div>
+  </div>
+
+  <div class="chapter-pager">
+    <button type="button" class="btn ghost" data-page="bab1">← Bab 1: Dasar Jaringan</button>
+    <button type="button" class="btn primary" data-page="bab3">Lanjut ke Bab 3: Keamanan Digital →</button>
+  </div>
+</section>
+
+<!-- ═══════════════ BAB 3 ═══════════════ -->
+<section class="page" id="p-bab3" hidden>
+  <div class="card">
+    <span class="sec-badge">Bab 3 · Keamanan Digital</span>
+    <h1>Keamanan Digital</h1>
+    <p>Terhubung ke internet membawa manfaat besar sekaligus risiko. Bab ini menjelaskan batas privasi data, berbagai ancaman digital dan cara menyaring konten negatif, serta langkah praktis mengamankan akun, perangkat, dan jaringan Wi-Fi.</p>
+  </div>
+
+  <!-- 3.1 -->
+  <div class="card">
+    <h2>3.1 Privasi dan Ancaman Digital</h2>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>Privasi Digital</h4>
+        <p>Hakmu mengatur siapa saja yang boleh mengetahui informasi pribadimu. <em>(Seperti buku harian.)</em></p>
+      </div>
+      <div class="mini-card">
+        <h4>Keamanan Digital</h4>
+        <p>Upaya melindungi akun, data, dan perangkat dari akses atau kerusakan tidak sah. <em>(Seperti mengunci pintu dan pagar rumah.)</em></p>
+      </div>
+    </div>
+
+    <h3>Tingkat Kerahasiaan Data</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Contoh Data</th><th>Tingkat</th><th>Aturan Berbagi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Kata sandi, PIN, kode OTP</td><td><b style="color:var(--danger)">Rahasia</b></td><td>Jangan pernah dibagikan kepada siapa pun</td></tr>
+          <tr><td>Alamat rumah, nomor telepon, lokasi</td><td><b style="color:var(--warn-ink)">Hati-hati</b></td><td>Hanya untuk pihak tepercaya yang berkepentingan</td></tr>
+          <tr><td>Hobi atau minat umum</td><td><b style="color:#166534">Umum</b></td><td>Umumnya aman dibagikan secara wajar</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Lab Klasifikasi Privasi Data -->
+    <div class="lab-box">
+      <p class="lab-title">🧪 Latihan Cepat: Klasifikasikan Tingkat Privasi Data</p>
+      <p class="small">Tentukan apakah informasi berikut termasuk kategori <b>Rahasia</b>, <b>Hati-hati</b>, atau <b>Umum</b>.</p>
+      <div id="dataClassLab"></div>
+    </div>
+
+    <h3>Ancaman Digital Umum</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ancaman</th><th>Penjelasan / Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Phishing</td><td>Tautan login palsu berhadiah yang memancing korban menyerahkan sandi</td></tr>
+          <tr><td>Penipuan daring</td><td>Toko daring palsu dengan harga tidak wajar</td></tr>
+          <tr><td>Malware (<code>.apk</code> palsu)</td><td>Berkas berbahaya berkedok undangan atau hadiah</td></tr>
+          <tr><td>Pencurian identitas</td><td>Akun palsu yang memakai foto dan namamu</td></tr>
+          <tr><td>Berbagi berlebihan (<em>oversharing</em>)</td><td>Mengunggah foto seragam dengan nama lengkap dan lokasi rumah</td></tr>
+          <tr><td>Virus</td><td>Menumpang pada berkas dan menyebar saat berkas dijalankan</td></tr>
+          <tr><td>Worm</td><td>Menyebar sendiri melalui jaringan tanpa menumpang berkas</td></tr>
+          <tr><td>Trojan</td><td>Menyamar sebagai program berguna untuk membuka akses jahat</td></tr>
+          <tr><td>Ransomware</td><td>Mengunci (mengenkripsi) data korban lalu meminta tebusan</td></tr>
+          <tr><td>Rekayasa sosial</td><td>Memanipulasi emosi atau kepercayaan agar korban membuka rahasia</td></tr>
+          <tr><td>MITM (penyadapan di tengah)</td><td>Pihak ketiga mengintip atau mengubah komunikasi yang melintas</td></tr>
+          <tr><td>DDoS</td><td>Membanjiri server/layanan dengan trafik hingga tidak bisa melayani</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="more-analogi">
+      <summary>Lihat analogi untuk berbagai ancaman digital</summary>
+      <ul>
+        <li><b>Phishing:</b> umpan di kail pemancing.</li>
+        <li><b>Berbagi berlebihan:</b> menempel biodata dan denah rumah di papan pengumuman pasar.</li>
+        <li><b>Virus:</b> flu yang menular lewat kontak berkas.</li>
+        <li><b>Worm:</b> api yang merambat sendiri antarrumah.</li>
+        <li><b>Trojan:</b> tamu yang menyamar sebagai tukang servis.</li>
+        <li><b>Ransomware:</b> orang mengganti gembok rumahmu lalu meminta uang.</li>
+        <li><b>Rekayasa sosial:</b> penelepon yang mengaku petugas resmi.</li>
+        <li><b>MITM:</b> kurir yang diam-diam membuka dan mengubah isi surat.</li>
+        <li><b>DDoS:</b> ribuan orang iseng memenuhi satu loket layanan.</li>
+      </ul>
+    </details>
+
+    <!-- Simulator Deteksi Phishing -->
+    <div class="lab-box">
+      <p class="lab-title">🧪 Lab Interaktif: Detektor Pesan Phishing</p>
+      <p class="small">Klik <b>4 bagian mencurigakan</b> di dalam pesan di bawah ini untuk membongkar trik phishing.</p>
+      <div class="phish-msg">
+        <div><b>Dari:</b> <span class="phish-flag" data-fid="sender" data-note="Alamat pengirim bukan domain resmi—menggunakan kombinasi angka dan domain gratisan yang aneh.">admin-hadiah99@promo-gratis.xyz</span></div>
+        <div><b>Subjek:</b> <span class="phish-flag" data-fid="urgent" data-note="Menciptakan kepanikan dan desakan waktu ('sekarang juga / 15 menit') agar korban tidak sempat berpikir kritis.">[MENDESAK] Akun Diblokir dalam 15 Menit!</span></div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:10px 0">
+        <p style="margin:0 0 8px;color:var(--ink)">Selamat! Anda terpilih mendapat kuota belajar 50 GB. Segera verifikasi akun melalui tautan <span class="phish-flag" data-fid="link" data-note="Tautan tidak menggunakan domain resmi dan tidak memakai protokol aman; ini mengarah ke halaman login palsu.">http://login-kemenag-hadiah.tk/otp</span></p>
+        <p style="margin:0;color:var(--ink)">Agar langsung aktif, balas pesan ini dengan <span class="phish-flag" data-fid="otp" data-note="Instansi resmi tidak pernah meminta kata sandi, PIN, atau kode OTP lewat pesan pribadi!">kata sandi dan kode OTP</span> Anda sekarang.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <span id="phishStatus" class="small" style="font-weight:600;color:var(--ink)">Tanda ditemukan: 0 dari 4</span>
+        <button type="button" class="btn ghost sm" id="phishReset">Ulangi</button>
+      </div>
+      <ul class="flag-list" id="phishNotes"></ul>
+    </div>
+
+    <div class="warn-callout">
+      <b>Jika akunmu mencurigakan:</b> (1) segera ganti kata sandi, (2) keluarkan semua perangkat lain, (3) aktifkan 2FA, (4) periksa surel pemulihan, (5) laporkan ke platform, dan (6) beri tahu orang tua atau guru.
+    </div>
+
+    <h3>Menyaring Konten Negatif</h3>
+    <p>Konten negatif meliputi <b>hoaks, ujaran kebencian, perundungan siber, pornografi, perjudian daring, dan penipuan</b>—ibarat memilih makanan, tidak semua yang tersaji layak dikonsumsi.</p>
+    <div class="analogi-note"><b>Saring sebelum berbagi:</b> periksa sumbernya, cek di media tepercaya atau situs cek fakta, dan pikirkan dampaknya. Jika menemukan konten negatif: <b>jangan sebarkan, simpan bukti, laporkan ke platform, dan beri tahu guru atau orang tua.</b></div>
+  </div>
+
+  <!-- 3.2 -->
+  <div class="card">
+    <h2>3.2 Mengamankan Akun, Perangkat, dan Wi-Fi</h2>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>Kata Sandi Kuat &amp; Unik</h4>
+        <p>Minimal <b>12 karakter</b>, memadukan huruf besar, huruf kecil, angka, dan simbol, tanpa data pribadi. Terapkan prinsip <b>satu akun, satu kata sandi</b>, dan manfaatkan <b>pengelola kata sandi</b> (brankas kunci).</p>
+      </div>
+      <div class="mini-card">
+        <h4>2FA &amp; Pengaturan Privasi</h4>
+        <p>Aktifkan <b>autentikasi dua langkah (2FA)</b> seperti kode autentikator (ibarat ATM: kartu + PIN). Batasi penonton unggahan, matikan berbagi lokasi tak perlu, dan tinjau izin aplikasi.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Keamanan Wi-Fi</h4>
+        <p>Ganti kata sandi bawaan router, aktifkan enkripsi <b>WPA3 atau WPA2</b>, dan <b>matikan WPS</b> (pintu samping berkunci lemah yang mudah disalahgunakan).</p>
+      </div>
+      <div class="mini-card">
+        <h4>Enam Lapisan Pengaman</h4>
+        <p><b>Enkripsi</b> (kotak bergembok), <b>Firewall</b> (satpam daftar tamu), <b>Antivirus</b> (pemeriksa gejala), <b>VPN</b> (terowongan terenkripsi—bukan jaminan situs tujuan aman), <b>Pembaruan sistem</b> (menambal atap), dan <b>Cadangan data</b> (kunci serep).</p>
+      </div>
+    </div>
+
+    <!-- Penguji Kekuatan Kata Sandi (Lokal Offline) -->
+    <div class="lab-box">
+      <p class="lab-title">🧪 Lab Interaktif: Penguji Kekuatan Kata Sandi (100% Lokal)</p>
+      <p class="small">Coba ketik <em>contoh kata sandi fiktif</em> (jangan masukkan sandi aslimu). Pemeriksaan berjalan sepenuhnya di browsermu dan tidak dikirim ke mana pun.</p>
+      <div class="lab-controls">
+        <input type="text" id="pwInput" placeholder="Contoh: R@kit_Jaringan2026!" style="flex:1;min-width:220px">
+        <button type="button" class="btn ghost sm" onclick="document.getElementById('pwInput').value='123456';checkPw()">Tes Lemah</button>
+        <button type="button" class="btn ghost sm" onclick="document.getElementById('pwInput').value='M4nK3ndal!Aman#27';checkPw()">Tes Kuat</button>
+      </div>
+      <div class="pw-meter"><div id="pwBar"></div></div>
+      <div class="small" id="pwVerdict" style="font-weight:700;color:var(--ink)">Skor: 0 / 5 — Masukkan contoh sandi untuk diuji.</div>
+      <div class="pw-rules">
+        <span class="pw-rule" id="rLen">○ Minimal 12 karakter</span>
+        <span class="pw-rule" id="rUp">○ Ada huruf besar (A–Z)</span>
+        <span class="pw-rule" id="rLo">○ Ada huruf kecil (a–z)</span>
+        <span class="pw-rule" id="rNum">○ Ada angka (0–9)</span>
+        <span class="pw-rule" id="rSym">○ Ada simbol (!@#$…)</span>
+      </div>
+    </div>
+
+    <div id="anim_sec2fa"></div>
+  </div>
+
+  <div class="chapter-pager">
+    <button type="button" class="btn ghost" data-page="bab2">← Bab 2: Koneksi &amp; Konfigurasi</button>
+    <button type="button" class="btn primary" data-page="evaluasi">Lanjut ke Evaluasi &amp; Rangkuman →</button>
+  </div>
+</section>
+
+<!-- ═══════════════ EVALUASI ═══════════════ -->
+<section class="page" id="p-evaluasi" hidden>
+  <div class="card">
+    <span class="sec-badge">Rangkuman &amp; Uji Pemahaman</span>
+    <h1>Evaluasi Modul 3</h1>
+    <p class="muted">Periksa kembali inti materi, kerjakan kuis cepat pilihan ganda, dan tuliskan jawabanmu untuk soal uji pemahaman dasar serta lanjutan dari buku pegangan.</p>
+  </div>
+
+  <div class="card">
+    <h2>Rangkuman Materi</h2>
+    <ul class="check-list">
+      <li>Jaringan memungkinkan perangkat bertukar data dan berbagi sumber daya secara efisien.</li>
+      <li>LAN bersifat lokal (ruang atau gedung), sedangkan internet bersifat global di seluruh dunia.</li>
+      <li>Koneksi kabel unggul dalam kestabilan, sementara koneksi nirkabel unggul dalam mobilitas.</li>
+      <li>Jaga data rahasia, periksa tautan mencurigakan, gunakan kata sandi kuat dan unik, serta aktifkan 2FA.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+      <h2 style="margin:0">Kuis Cepat Pilihan Ganda</h2>
+      <span id="m3quiz_score" class="anim-badge">Skor: 0 / 10 (0 terjawab)</span>
+    </div>
+    <div id="m3quiz"></div>
+  </div>
+
+  <div class="card">
+    <h2>Uji Pemahaman (11 Soal Buku Pegangan)</h2>
+    <p class="muted">Semua jawaban uraian tersimpan otomatis di perangkat ini dan dapat disalin sekaligus untuk dikirim ke guru.</p>
+
+    <form id="m3essay" onsubmit="return false" style="margin-top:16px">
+      <span class="group-tag dasar">Bagian A · Uji Pemahaman Dasar (5 Soal)</span>
+
+      <div class="eval-q">
+        <label for="m3q1">1. Jelaskan perbedaan switch dan router dengan analogimu sendiri.</label>
+        <textarea id="m3q1" data-qkey="d1" data-qlabel="[Dasar] Jelaskan perbedaan switch dan router dengan analogimu sendiri." placeholder="Tulis jawabanmu di sini..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Switch bekerja di dalam satu LAN, sedangkan router menghubungkan antarjaringan yang berbeda.</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="m3q2">2. Berikan dua perbedaan LAN dan internet beserta contohnya.</label>
+        <textarea id="m3q2" data-qkey="d2" data-qlabel="[Dasar] Berikan dua perbedaan LAN dan internet beserta contohnya." placeholder="Tulis jawabanmu di sini..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Bandingkan dari sisi jangkauan dan pengelolanya.</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="m3q3">3. Kapan kamu memilih kabel daripada Wi-Fi?</label>
+        <textarea id="m3q3" data-qkey="d3" data-qlabel="[Dasar] Kapan kamu memilih kabel daripada Wi-Fi?" placeholder="Tulis jawabanmu di sini..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Pertimbangkan ruang ujian, ruang tata usaha, dan kebutuhan stabilitas/keamanan fisik.</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="m3q4">4. Sebutkan tiga ciri pesan phishing.</label>
+        <textarea id="m3q4" data-qkey="d4" data-qlabel="[Dasar] Sebutkan tiga ciri pesan phishing." placeholder="Tulis jawabanmu di sini..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Perhatikan pengirim, nada mendesak/hadiah, tautan mencurigakan, dan permintaan OTP/sandi.</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="m3q5">5. Susun tiga langkah untuk mengamankan akun surel.</label>
+        <textarea id="m3q5" data-qkey="d5" data-qlabel="[Dasar] Susun tiga langkah untuk mengamankan akun surel." placeholder="Tulis jawabanmu di sini..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Gunakan kata sandi kuat dan unik (≥12 karakter), aktifkan 2FA, dan periksa surel/perangkat yang login.</li></ul></details>
+      </div>
+
+      <span class="group-tag lanjut" style="margin-top:8px">Bagian B · Soal Lanjutan (6 Soal)</span>
+
+      <div class="eval-q">
+        <label for="m3q6">6. Bandingkan topologi star dan mesh, lalu pilih satu untuk laboratorium beserta alasannya.</label>
+        <textarea id="m3q6" data-qkey="l1" data-qlabel="[Lanjutan] Bandingkan topologi star dan mesh, lalu pilih satu untuk laboratorium beserta alasannya." placeholder="Tulis jawabanmu di sini..."></textarea>
+      </div>
+
+      <div class="eval-q">
+        <label for="m3q7">7. Berapa sambungan pada mesh penuh berisi 6 komputer?</label>
+        <textarea id="m3q7" data-qkey="l2" data-qlabel="[Lanjutan] Berapa sambungan pada mesh penuh berisi 6 komputer?" placeholder="Tuliskan rumus dan hasil perhitungannya..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Gunakan rumus <code>n × (n − 1) ÷ 2</code> dengan <code>n = 6</code>.</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="m3q8">8. Mengapa <code>192.168.1.5</code> tidak dapat diakses langsung dari internet?</label>
+        <textarea id="m3q8" data-qkey="l3" data-qlabel="[Lanjutan] Mengapa 192.168.1.5 tidak dapat diakses langsung dari internet?" placeholder="Tulis jawabanmu di sini..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Rentang <code>192.168.0.0–192.168.255.255</code> adalah alamat IP privat—ibarat nomor kamar di dalam asrama.</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="m3q9">9. Tentukan jumlah host yang dapat dipakai pada jaringan <code>/27</code>.</label>
+        <textarea id="m3q9" data-qkey="l4" data-qlabel="[Lanjutan] Tentukan jumlah host yang dapat dipakai pada jaringan /27." placeholder="Tuliskan rumus dan hasilnya..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Rumus: <code>2^(32 − prefiks) − 2</code>.</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="m3q10">10. Komputer mendapat alamat <code>169.254.3.7</code>. Apa yang kamu periksa?</label>
+        <textarea id="m3q10" data-qkey="l5" data-qlabel="[Lanjutan] Komputer mendapat alamat 169.254.3.7. Apa yang kamu periksa?" placeholder="Tulis jawabanmu di sini..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Alamat <code>169.254.x.x</code> menandakan kegagalan mendapat IP otomatis dari DHCP; periksa kabel, port, switch, dan layanan DHCP di router.</li></ul></details>
+      </div>
+
+      <div class="eval-q">
+        <label for="m3q11">11. Apa perbedaan virus, worm, dan trojan?</label>
+        <textarea id="m3q11" data-qkey="l6" data-qlabel="[Lanjutan] Apa perbedaan virus, worm, dan trojan?" placeholder="Tulis jawabanmu di sini..."></textarea>
+        <details class="more-analogi"><summary>Petunjuk berpikir</summary><ul><li>Bedakan dari cara menular/masuk: menumpang berkas, menyebar sendiri lewat jaringan, atau menyamar sebagai aplikasi berguna.</li></ul></details>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn primary" id="m3essay_copy">📋 Salin Semua Jawaban</button>
+          <button type="button" class="btn ghost" id="m3essay_reset">Hapus Jawaban</button>
+        </div>
+        <span id="m3essay_status" class="small"></span>
+      </div>
+    </form>
+  </div>
+
+  <div class="chapter-pager">
+    <button type="button" class="btn ghost" data-page="bab3">← Bab 3: Keamanan Digital</button>
+    <button type="button" class="btn primary" data-page="home">Kembali ke Beranda</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <span class="status-dot" id="cfgStatusDot"></span>
+      <span id="cfgStatusText">TA 2026/2027 (default)</span>
+      <span> · Buku Pegangan Siswa Modul 3</span>
+    </div>
+    <button type="button" class="footer-btn" onclick="openBackendModal()">⚙ Tahun Ajaran (Back-end)</button>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="backendModal" hidden onclick="if(event.target===this) closeBackendModal()">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+    <h3 id="bmTitle" style="margin-top:0">Pengaturan Back-end Tahun Ajaran</h3>
+    <p class="muted">Tahun ajaran dan semester diperbarui otomatis dari <b>Google Apps Script (Code.gs)</b> atau file <b>config.json</b> lokal tanpa mengedit file HTML modul.</p>
+    <div style="margin:12px 0">
+      <label for="backendUrlInput" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px">URL Web App Code.gs (opsional, akhiran /exec)</label>
+      <input type="text" id="backendUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%">
+    </div>
+    <p class="small" id="backendSaveMsg" style="min-height:18px"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:14px">
+      <a class="btn ghost sm" id="backendAdminLink" href="#" target="_blank" rel="noopener" hidden>Buka Panel Admin ↗</a>
+      <div style="display:flex;gap:8px;margin-left:auto">
+        <button type="button" class="btn ghost sm" onclick="closeBackendModal()">Tutup</button>
+        <button type="button" class="btn primary sm" onclick="saveBackendUrl()">Simpan &amp; Sinkronkan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP_CONFIG = {"modulId": 3, "titleShort": "Jaringan Komputer dan Keamanan Digital", "defaultTahunAjaran": "2026/2027", "defaultSemester": "Genap", "defaultSekolah": "MAN Kendal", "defaultMapel": "Informatika Kelas X (Fase E)", "configFile": "config.json", "backendUrl": ""};
+const ACTIVE_CONFIG = {
+  tahunAjaran: APP_CONFIG.defaultTahunAjaran,
+  semester: APP_CONFIG.defaultSemester,
+  sekolah: APP_CONFIG.defaultSekolah,
+  mapel: APP_CONFIG.defaultMapel,
+  source: 'default'
+};
+
+function applyConfigToDOM(cfg, sourceName) {
+  if (!cfg || typeof cfg !== 'object') return;
+  const modKey = String(APP_CONFIG.modulId);
+  const modData = (cfg.modul && cfg.modul[modKey]) ? cfg.modul[modKey] : {};
+  ACTIVE_CONFIG.tahunAjaran = cfg.tahunAjaran || ACTIVE_CONFIG.tahunAjaran;
+  ACTIVE_CONFIG.semester = modData.semester || cfg['semester' + modKey] || cfg.semester || ACTIVE_CONFIG.semester;
+  ACTIVE_CONFIG.sekolah = cfg.sekolah || ACTIVE_CONFIG.sekolah;
+  ACTIVE_CONFIG.mapel = cfg.mapel || ACTIVE_CONFIG.mapel;
+  ACTIVE_CONFIG.source = sourceName || ACTIVE_CONFIG.source;
+
+  const metaFull = `${ACTIVE_CONFIG.mapel} · ${ACTIVE_CONFIG.sekolah} · Semester ${ACTIVE_CONFIG.semester} ${ACTIVE_CONFIG.tahunAjaran}`;
+  document.querySelectorAll('[data-bind="tahunAjaran"]').forEach(el => el.textContent = ACTIVE_CONFIG.tahunAjaran);
+  document.querySelectorAll('[data-bind="semester"]').forEach(el => el.textContent = ACTIVE_CONFIG.semester);
+  document.querySelectorAll('[data-bind="sekolah"]').forEach(el => el.textContent = ACTIVE_CONFIG.sekolah);
+  document.querySelectorAll('[data-bind="mapel"]').forEach(el => el.textContent = ACTIVE_CONFIG.mapel);
+  document.querySelectorAll('[data-bind="metaLine"]').forEach(el => el.textContent = metaFull);
+  document.title = `Modul ${APP_CONFIG.modulId}: ${APP_CONFIG.titleShort} (${ACTIVE_CONFIG.tahunAjaran})`;
+
+  const dot = document.getElementById('cfgStatusDot');
+  const lbl = document.getElementById('cfgStatusText');
+  if (dot && lbl) {
+    dot.classList.toggle('live', ACTIVE_CONFIG.source !== 'default');
+    lbl.textContent = `TA ${ACTIVE_CONFIG.tahunAjaran} (${ACTIVE_CONFIG.source})`;
+  }
+}
+
+function fetchJSONP(url) {
+  return new Promise((resolve, reject) => {
+    const cb = '__cfgCb_' + Date.now() + '_' + Math.floor(Math.random() * 1e5);
+    const script = document.createElement('script');
+    const sep = url.includes('?') ? '&' : '?';
+    const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 5000);
+    function cleanup() {
+      clearTimeout(timer);
+      if (script.parentNode) script.parentNode.removeChild(script);
+      delete window[cb];
+    }
+    window[cb] = (data) => { cleanup(); resolve(data); };
+    script.onerror = () => { cleanup(); reject(new Error('jsonp error')); };
+    script.src = `${url}${sep}api=config&callback=${cb}&t=${Date.now()}`;
+    document.head.appendChild(script);
+  });
+}
+
+async function loadAppConfig() {
+  if (window.__SERVER_CONFIG__) {
+    applyConfigToDOM(window.__SERVER_CONFIG__, 'Apps Script');
+    return;
+  }
+  if (window.google && google.script && google.script.run && typeof google.script.run.getConfig === 'function') {
+    google.script.run.withSuccessHandler(cfg => applyConfigToDOM(cfg, 'Apps Script')).getConfig();
+    return;
+  }
+  const params = new URLSearchParams(location.search);
+  if (params.get('ta') || params.get('sem')) {
+    applyConfigToDOM({
+      tahunAjaran: params.get('ta') || ACTIVE_CONFIG.tahunAjaran,
+      semester: params.get('sem') || ACTIVE_CONFIG.semester
+    }, 'URL param');
+    return;
+  }
+  const savedBackend = localStorage.getItem('informatika_backend_url') || '';
+  const targetUrl = (APP_CONFIG.backendUrl || savedBackend).trim();
+  if (targetUrl) {
+    const sep = targetUrl.includes('?') ? '&' : '?';
+    try {
+      const res = await fetch(`${targetUrl}${sep}api=config&t=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        applyConfigToDOM(data, 'server');
+        return;
+      }
+    } catch (_) {
+      try {
+        const data = await fetchJSONP(targetUrl);
+        applyConfigToDOM(data, 'server');
+        return;
+      } catch (__) {}
+    }
+  }
+  if (APP_CONFIG.configFile && location.protocol.startsWith('http')) {
+    try {
+      const res = await fetch(`${APP_CONFIG.configFile}?t=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        applyConfigToDOM(data, 'config.json');
+        return;
+      }
+    } catch (_) {}
+  }
+  applyConfigToDOM(ACTIVE_CONFIG, 'default');
+}
+
+const PAGE_ORDER = ['home', 'bab1', 'bab2', 'bab3', 'evaluasi'];
+function showPage(id, pushHash = true) {
+  if (!PAGE_ORDER.includes(id)) id = 'home';
+  document.querySelectorAll('.page').forEach(sec => { sec.hidden = (sec.id !== 'p-' + id); });
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    const active = btn.dataset.page === id;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-current', active ? 'page' : 'false');
+  });
+  Object.values(ANIM_REGISTRY).forEach(ctrl => { if (ctrl.page && ctrl.page !== id) ctrl.pause(); });
+  if (pushHash) {
+    try { history.replaceState(null, '', '#' + id); } catch (_) {}
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const ANIM_REGISTRY = {};
+const DONE_KEY = 'modul' + APP_CONFIG.modulId + '_v2_anim_done';
+let DONE_ANIMS = {};
+try { DONE_ANIMS = JSON.parse(localStorage.getItem(DONE_KEY) || '{}'); } catch (_) {}
+
+function updateAnimProgress() {
+  const total = Object.keys(ANIM_REGISTRY).length;
+  const done = Object.keys(ANIM_REGISTRY).filter(k => DONE_ANIMS[k]).length;
+  const el = document.getElementById('homeAnimProg');
+  if (el) el.textContent = `Animasi selesai diputar: ${done} dari ${total}`;
+  const bar = document.getElementById('homeAnimBar');
+  if (bar) bar.style.width = total ? `${Math.round(done / total * 100)}%` : '0%';
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function mountStepAnim(mountId, cfg) {
+  const host = document.getElementById(mountId);
+  if (!host) return;
+  const total = cfg.steps.length;
+  const svgClass = cfg.svgClass ? `anim-svg ${cfg.svgClass}` : 'anim-svg';
+  const intervalMs = cfg.intervalMs || 3200;
+
+  host.className = 'anim-card';
+  host.innerHTML = `
+    <div class="anim-head">
+      <span class="anim-badge">${escapeHtml(cfg.badge || '🎬 Animasi Analogi')}</span>
+      <span class="anim-done-pill" id="${mountId}_done" ${DONE_ANIMS[mountId] ? '' : 'hidden'}>✔ Sudah selesai</span>
+    </div>
+    <h4 class="anim-title">${escapeHtml(cfg.title)}</h4>
+    <p class="anim-sub">${escapeHtml(cfg.subtitle || 'Tekan PLAY untuk melihat urutan langkahnya, atau atur langkah secara manual.')}</p>
+    <div class="astage">
+      <svg id="${mountId}_svg" class="${svgClass}" viewBox="${cfg.viewBox || '0 0 320 260'}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(cfg.title)}">
+        ${cfg.svg}
+      </svg>
+    </div>
+    <div class="astep">
+      <b id="${mountId}_ind">Langkah 0 dari ${total}</b>
+      <span id="${mountId}_title">Tekan PLAY untuk memulai</span>
+    </div>
+    <div class="pbar"><div id="${mountId}_bar"></div></div>
+    <p class="adesc" id="${mountId}_desc">Animasi akan menampilkan ${total} langkah analogi secara berurutan.</p>
+    <div class="actrl">
+      <button type="button" class="btn ghost" id="${mountId}_prev">⏮ Langkah Sebelumnya</button>
+      <button type="button" class="btn primary" id="${mountId}_play">▶ Play</button>
+      <button type="button" class="btn warn" id="${mountId}_pause">⏸ Pause</button>
+      <button type="button" class="btn ghost" id="${mountId}_restart">🔄 Restart</button>
+      <button type="button" class="btn ghost" id="${mountId}_next">Langkah Berikutnya ⏭</button>
+    </div>
+    <div class="aresult" id="${mountId}_res" hidden>
+      <h4>${escapeHtml(cfg.codeTitle || '🧩 Ringkasan Konsep')}</h4>
+      <pre class="code">${escapeHtml(cfg.code)}</pre>
+      <p class="core">${cfg.core}</p>
+      <button type="button" class="btn primary" id="${mountId}_relBtn">${escapeHtml(cfg.relTitle || '🔍 Lihat Hubungan dengan Konsep')}</button>
+      <div class="rel-box" id="${mountId}_relBox" hidden>
+        ${cfg.rel.map(([k, v]) => `<div class="rel-item"><code>${escapeHtml(k)}</code><span>${escapeHtml(v)}</span></div>`).join('')}
+      </div>
+    </div>
+  `;
+
+  const svg = document.getElementById(`${mountId}_svg`);
+  const ind = document.getElementById(`${mountId}_ind`);
+  const tEl = document.getElementById(`${mountId}_title`);
+  const bar = document.getElementById(`${mountId}_bar`);
+  const desc = document.getElementById(`${mountId}_desc`);
+  const prevBtn = document.getElementById(`${mountId}_prev`);
+  const nextBtn = document.getElementById(`${mountId}_next`);
+  const res = document.getElementById(`${mountId}_res`);
+  const relBox = document.getElementById(`${mountId}_relBox`);
+  const donePill = document.getElementById(`${mountId}_done`);
+
+  let cur = 0, timer = null;
+  function setStep(n) {
+    cur = Math.max(0, Math.min(total, n));
+    const stepClasses = Array.from({ length: cur }, (_, i) => 's' + (i + 1)).join(' ');
+    const baseCls = cfg.svgClass ? `anim-svg ${cfg.svgClass}` : 'anim-svg';
+    const pausedCls = svg.classList.contains('paused') ? ' paused' : '';
+    svg.setAttribute('class', `${baseCls}${stepClasses ? ' ' + stepClasses : ''}${pausedCls}`);
+    ind.textContent = `Langkah ${cur} dari ${total}`;
+    bar.style.width = `${(cur / total) * 100}%`;
+    tEl.textContent = cur ? cfg.steps[cur - 1].t : 'Tekan PLAY untuk memulai';
+    desc.textContent = cur ? cfg.steps[cur - 1].d : `Animasi akan menampilkan ${total} langkah analogi secara berurutan.`;
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === total;
+    res.hidden = cur < total;
+    if (cur === total) {
+      DONE_ANIMS[mountId] = true;
+      try { localStorage.setItem(DONE_KEY, JSON.stringify(DONE_ANIMS)); } catch (_) {}
+      donePill.hidden = false;
+      updateAnimProgress();
+    }
+    if (typeof cfg.onStep === 'function') cfg.onStep(cur, svg);
+  }
+  function pause() {
+    if (timer) { clearInterval(timer); timer = null; }
+    svg.classList.add('paused');
+  }
+  function play() {
+    if (timer) return;
+    svg.classList.remove('paused');
+    if (cur >= total) setStep(0);
+    if (cur === 0) setStep(1);
+    timer = setInterval(() => {
+      if (cur < total) setStep(cur + 1);
+      if (cur >= total) { clearInterval(timer); timer = null; }
+    }, intervalMs);
+  }
+  function restart() {
+    pause(); relBox.hidden = true; setStep(0);
+    setTimeout(play, 260);
+  }
+  function step(d) {
+    pause(); svg.classList.remove('paused'); setStep(cur + d);
+  }
+
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
+  document.getElementById(`${mountId}_play`).addEventListener('click', play);
+  document.getElementById(`${mountId}_pause`).addEventListener('click', pause);
+  document.getElementById(`${mountId}_restart`).addEventListener('click', restart);
+  document.getElementById(`${mountId}_relBtn`).addEventListener('click', () => { relBox.hidden = !relBox.hidden; });
+
+  setStep(0);
+  ANIM_REGISTRY[mountId] = { page: cfg.page || '', pause, play, setStep };
+}
+
+function initQuiz(containerId, questions) {
+  const host = document.getElementById(containerId);
+  if (!host) return;
+  let score = 0;
+  const answered = new Set();
+  const scoreEl = document.getElementById(containerId + '_score');
+
+  host.innerHTML = questions.map((q, qi) => `
+    <div class="quiz-item" data-qi="${qi}">
+      <div class="quiz-q">${qi + 1}. ${escapeHtml(q.q)}</div>
+      <div class="quiz-opts">
+        ${q.opts.map((opt, oi) => `<button type="button" class="quiz-opt" data-qi="${qi}" data-oi="${oi}">${escapeHtml(opt)}</button>`).join('')}
+      </div>
+      <div class="quiz-fb" id="${containerId}_fb_${qi}" hidden></div>
+    </div>
+  `).join('');
+
+  host.addEventListener('click', e => {
+    const btn = e.target.closest('.quiz-opt');
+    if (!btn) return;
+    const qi = Number(btn.dataset.qi);
+    const oi = Number(btn.dataset.oi);
+    if (answered.has(qi)) return;
+    answered.add(qi);
+    const q = questions[qi];
+    const item = btn.closest('.quiz-item');
+    item.querySelectorAll('.quiz-opt').forEach((b, idx) => {
+      b.disabled = true;
+      if (idx === q.ans) b.classList.add('correct');
+      else if (idx === oi) b.classList.add('wrong');
+    });
+    if (oi === q.ans) score++;
+    const fb = document.getElementById(`${containerId}_fb_${qi}`);
+    fb.hidden = false;
+    fb.textContent = (oi === q.ans ? 'Benar. ' : 'Kurang tepat. ') + q.exp;
+    if (scoreEl) scoreEl.textContent = `Skor: ${score} / ${questions.length} (${answered.size} terjawab)`;
+  });
+}
+
+function initEssayStorage(formId, storageKey) {
+  const form = document.getElementById(formId);
+  if (!form) return;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) {}
+  const fields = form.querySelectorAll('textarea[data-qkey]');
+  fields.forEach(ta => {
+    const k = ta.dataset.qkey;
+    if (saved[k]) ta.value = saved[k];
+    ta.addEventListener('input', () => {
+      saved[k] = ta.value;
+      try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_) {}
+      const status = document.getElementById(formId + '_status');
+      if (status) status.textContent = 'Tersimpan otomatis di perangkat ini.';
+    });
+  });
+  const copyBtn = document.getElementById(formId + '_copy');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const lines = [
+        `Jawaban Modul ${APP_CONFIG.modulId}: ${APP_CONFIG.titleShort}`,
+        `Tahun Ajaran: ${ACTIVE_CONFIG.tahunAjaran} (Semester ${ACTIVE_CONFIG.semester})`,
+        ''
+      ];
+      fields.forEach((ta, i) => {
+        lines.push(`${i + 1}. ${ta.dataset.qlabel || ''}`);
+        lines.push(`Jawaban: ${ta.value.trim() || '(belum diisi)'}`);
+        lines.push('');
+      });
+      const text = lines.join('\n');
+      const st = document.getElementById(formId + '_status');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (st) st.textContent = 'Semua jawaban berhasil disalin ke papan klip.';
+        }).catch(() => fallbackCopy(text, st));
+      } else {
+        fallbackCopy(text, st);
+      }
+    });
+  }
+  function fallbackCopy(text, st) {
+    const tmp = document.createElement('textarea');
+    tmp.value = text; document.body.appendChild(tmp); tmp.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(tmp);
+    if (st) st.textContent = 'Semua jawaban berhasil disalin.';
+  }
+  const resetBtn = document.getElementById(formId + '_reset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (!confirm('Hapus semua jawaban tersimpan di halaman ini?')) return;
+      saved = {};
+      fields.forEach(ta => ta.value = '');
+      try { localStorage.removeItem(storageKey); } catch (_) {}
+      const st = document.getElementById(formId + '_status');
+      if (st) st.textContent = 'Jawaban telah dikosongkan.';
+    });
+  }
+}
+
+function openBackendModal() {
+  const m = document.getElementById('backendModal');
+  if (!m) return;
+  const inp = document.getElementById('backendUrlInput');
+  const activeUrl = (localStorage.getItem('informatika_backend_url') || APP_CONFIG.backendUrl || '').trim();
+  if (inp) inp.value = activeUrl;
+  const adm = document.getElementById('backendAdminLink');
+  if (adm) {
+    if (activeUrl) { adm.hidden = false; adm.href = activeUrl + (activeUrl.includes('?') ? '&' : '?') + 'admin=1'; }
+    else adm.hidden = true;
+  }
+  m.hidden = false;
+}
+function closeBackendModal() {
+  const m = document.getElementById('backendModal');
+  if (m) m.hidden = true;
+}
+function saveBackendUrl() {
+  const inp = document.getElementById('backendUrlInput');
+  if (!inp) return;
+  const val = inp.value.trim();
+  if (val) localStorage.setItem('informatika_backend_url', val);
+  else localStorage.removeItem('informatika_backend_url');
+  const msg = document.getElementById('backendSaveMsg');
+  if (msg) msg.textContent = val ? 'URL disimpan. Menyinkronkan...' : 'URL dihapus. Memakai konfigurasi default/lokal.';
+  loadAppConfig().then(() => {
+    if (msg) msg.textContent = `Status aktif: TA ${ACTIVE_CONFIG.tahunAjaran} (sumber: ${ACTIVE_CONFIG.source})`;
+    const adm = document.getElementById('backendAdminLink');
+    if (adm) {
+      if (val) { adm.hidden = false; adm.href = val + (val.includes('?') ? '&' : '?') + 'admin=1'; }
+      else adm.hidden = true;
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-page]').forEach(el => {
+    el.addEventListener('click', () => showPage(el.dataset.page));
+  });
+  const initHash = location.hash.replace('#', '');
+  showPage(PAGE_ORDER.includes(initHash) ? initHash : 'home', false);
+  
+loadAppConfig();
+  if (typeof window.initModulePage === 'function') window.initModulePage();
+  updateAnimProgress();
+});
+
+window.initModulePage = function () {
+  // ── 1. Bab 1.1: Perjalanan Surat Antarjaringan ──
+  mountStepAnim('anim_surat_jaringan', {
+    page: 'bab1',
+    badge: '🎬 Animasi Analogi · Bab 1',
+    title: 'Perjalanan Surat Antarjaringan',
+    subtitle: 'Lihat bagaimana pesan berpindah dari laptop siswa melewati switch, router, dan firewall menuju server ujian.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: 'Klien mengirim permintaan', d: 'Laptop peserta ujian (klien) punya alamat IP 192.168.1.10 dan MAC address tetap pada NIC. Ia meminta soal dari server.' },
+      { t: 'Switch mengarahkan di LAN', d: 'Di dalam laboratorium, switch bekerja seperti petugas asrama yang meneruskan surat tepat ke port tujuan (bukan ke semua orang seperti hub).' },
+      { t: 'Router menyeberang jaringan', d: 'Saat tujuan berada di jaringan berbeda, router bertindak seperti kantor pos yang memilih jalur menuju jaringan tujuan.' },
+      { t: 'Firewall memeriksa aturan', d: 'Seperti satpam gerbang, firewall menyaring lalu lintas data masuk dan keluar agar hanya akses yang diizinkan yang lewat.' },
+      { t: 'Server melayani klien', d: 'Server soal ujian menerima permintaan sah lalu mengirim balasan soal kembali ke laptop klien.' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">Alur Paket: Klien → Server</text>
+      <!-- Top row: Client -> Switch -> Router -->
+      <rect id="sjClient" class="m3-box" x="24" y="64" width="76" height="54" rx="9" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="62" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2937">KLIEN</text>
+      <text x="62" y="103" text-anchor="middle" font-size="8.5" fill="#6B7280">192.168.1.10</text>
+
+      <rect id="sjSwitch" class="m3-box" x="122" y="64" width="76" height="54" rx="9" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="160" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2937">SWITCH</text>
+      <text x="160" y="103" text-anchor="middle" font-size="8.5" fill="#6B7280">Satu LAN</text>
+
+      <rect id="sjRouter" class="m3-box" x="220" y="64" width="76" height="54" rx="9" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="258" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2937">ROUTER</text>
+      <text x="258" y="103" text-anchor="middle" font-size="8.5" fill="#6B7280">Antarjaringan</text>
+
+      <!-- Bottom row: Firewall -> Server -->
+      <rect id="sjFw" class="m3-box" x="122" y="156" width="76" height="54" rx="9" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="160" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2937">FIREWALL</text>
+      <text x="160" y="195" text-anchor="middle" font-size="8.5" fill="#6B7280">Saring aturan</text>
+
+      <rect id="sjServer" class="m3-box" x="24" y="156" width="76" height="54" rx="9" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="62" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2937">SERVER</text>
+      <text x="62" y="195" text-anchor="middle" font-size="8.5" fill="#6B7280">Soal ujian</text>
+
+      <rect x="220" y="156" width="76" height="54" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+      <text x="258" y="180" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748B">Jalur Luar</text>
+      <text x="258" y="194" text-anchor="middle" font-size="8.5" fill="#94A3B8">(WAN/Net)</text>
+
+      <!-- Arrows -->
+      <line x1="100" y1="91" x2="122" y2="91" stroke="#0F766E" stroke-width="2" class="dash-flow"/>
+      <line x1="198" y1="91" x2="220" y2="91" stroke="#0F766E" stroke-width="2" class="dash-flow"/>
+      <path d="M258 118 L258 140 L160 140 L160 156" fill="none" stroke="#0F766E" stroke-width="2" class="dash-flow"/>
+      <line x1="122" y1="183" x2="100" y2="183" stroke="#16A34A" stroke-width="2" class="dash-flow"/>
+      <text x="160" y="232" text-anchor="middle" font-size="10" fill="#6B7280">MAC = nomor rangka fisik · IP = alamat lokasi di jaringan</text>
+    `,
+    codeTitle: '🧩 Peran Perangkat Inti',
+    code: 'Klien    → meminta layanan (laptop/ponsel)\nSwitch   → meneruskan data di dalam 1 LAN\nRouter   → menghubungkan antarjaringan berbeda\nFirewall → menyaring trafik sesuai aturan\nServer   → menyediakan layanan bagi banyak klien',
+    core: '<b>Inti konsep:</b> <b>Switch</b> bekerja di dalam satu jaringan lokal (LAN), sedangkan <b>router</b> menjadi jembatan antarjaringan.',
+    rel: [
+      ['Petugas asrama (Switch)', 'Membagi surat tepat ke kamar tujuan dalam satu gedung.'],
+      ['Kantor pos (Router)', 'Mengirim surat menuju kota atau jaringan lain.'],
+      ['Satpam gerbang (Firewall)', 'Memeriksa izin tamu sebelum boleh masuk ke server.'],
+      ['Pelayan vs Pembeli', 'Server melayani permintaan banyak klien.']
+    ]
+  });
+
+  // ── 2. Bab 1.2: Buku Kontak DNS ──
+  mountStepAnim('anim_dns', {
+    page: 'bab1',
+    badge: '🎬 Animasi Analogi · Bab 1',
+    title: 'Buku Kontak DNS: Dari Nama Situs ke Alamat IP',
+    subtitle: 'Manusia mudah mengingat nama situs seperti kemenag.go.id, sedangkan jaringan membutuhkan alamat IP berupa angka.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: 'Ketik nama situs', d: 'Kamu mengetik kemenag.go.id di peramban. Komputer belum tahu angka alamat IP tujuan.' },
+      { t: 'Melewati jalur ISP', d: 'Permintaan keluar dari jaringan rumah/sekolah melalui penyedia layanan internet (ISP)—ibarat pipa air utama.' },
+      { t: 'Tanya ke server DNS', d: 'DNS bekerja seperti daftar kontak ponsel: ia mencari nama kemenag.go.id lalu mengembalikan angka alamat IP-nya.' },
+      { t: 'Terhubung ke web server', d: 'Setelah mendapat alamat IP, peramban menghubungi web server yang tepat dan halaman situs pun tampil di layar.' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">Cara Kerja DNS &amp; ISP</text>
+
+      <rect id="dnsUser" class="m3-box" x="28" y="64" width="110" height="58" rx="10" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="83" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">Perangkatmu</text>
+      <text x="83" y="105" text-anchor="middle" font-size="9.5" fill="#0F766E">kemenag.go.id</text>
+
+      <rect id="dnsIsp" class="m3-box" x="182" y="64" width="110" height="58" rx="10" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="237" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">ISP</text>
+      <text x="237" y="105" text-anchor="middle" font-size="9" fill="#6B7280">Jalur ke internet</text>
+
+      <rect id="dnsSrv" class="m3-box" x="182" y="156" width="110" height="60" rx="10" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="237" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">Server DNS</text>
+      <text x="237" y="196" text-anchor="middle" font-size="9" fill="#92400E">Cari IP (port 53)</text>
+
+      <rect id="dnsWeb" class="m3-box" x="28" y="156" width="110" height="60" rx="10" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="83" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">Web Server</text>
+      <text x="83" y="196" text-anchor="middle" font-size="9" fill="#166534">Kirim halaman</text>
+
+      <line x1="138" y1="93" x2="182" y2="93" stroke="#0F766E" stroke-width="2" class="dash-flow"/>
+      <line x1="237" y1="122" x2="237" y2="156" stroke="#D97706" stroke-width="2" class="dash-flow"/>
+      <line x1="182" y1="186" x2="138" y2="186" stroke="#16A34A" stroke-width="2" class="dash-flow"/>
+      <text x="160" y="234" text-anchor="middle" font-size="10" fill="#6B7280">Internet = jalan raya · Web &amp; Surel = kendaraan</text>
+    `,
+    codeTitle: '🧩 Alur Resolusi DNS',
+    code: '1. Input pengguna : kemenag.go.id\n2. Jalur ISP      : meneruskan pertanyaan ke DNS\n3. DNS (port 53)  : kemenag.go.id → [alamat IP server]\n4. Koneksi HTTPS  : buka halaman dari IP tujuan',
+    core: '<b>Inti konsep:</b> DNS berperan sebagai penerjemah nama domain menjadi alamat IP sehingga kita tidak perlu menghafal deretan angka.',
+    rel: [
+      ['Daftar kontak ponsel', 'Memilih nama teman, ponsel otomatis mencari nomornya.'],
+      ['Pipa air (ISP)', 'Menyambungkan jaringan rumah/sekolah ke jaringan global.']
+    ]
+  });
+
+  // ── 3. Bab 1.3: Jabat Tangan Mesh (5 Komputer) ──
+  mountStepAnim('anim_mesh', {
+    page: 'bab1',
+    badge: '🎬 Animasi Analogi · Bab 1',
+    title: 'Jabat Tangan Mesh: 5 Komputer = 10 Kabel',
+    subtitle: 'Pada topologi mesh penuh, setiap komputer terhubung langsung ke semua komputer lain—seperti semua orang saling berjabat tangan.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: 'Siapkan 5 komputer', d: 'Bayangkan 5 orang (A, B, C, D, E) berdiri melingkar. Belum ada kabel/jabat tangan yang terpasang.' },
+      { t: 'Koneksi dari komputer A (4 kabel)', d: 'A berjabat tangan dengan B, C, D, dan E → bertambah 4 sambungan baru.' },
+      { t: 'Koneksi dari B dan C (+5 kabel)', d: 'B menyambung ke C, D, E (+3 kabel); C menyambung ke D, E (+2 kabel). Total sementara: 4 + 3 + 2 = 9 kabel.' },
+      { t: 'Lengkapi D ke E (total 10 kabel!)', d: 'Terakhir D berjabat tangan dengan E (+1 kabel). Total akhir: 5 × (5 − 1) ÷ 2 = 10 kabel langsung!' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">Mesh Penuh: 5 Komputer</text>
+      <text x="160" y="54" text-anchor="middle" font-size="11" font-weight="600" fill="#0F766E" id="meshStepTxt">0 sambungan terpasang</text>
+      <g id="meshEdges"></g>
+      <g id="meshNodes"></g>
+      <text x="160" y="232" text-anchor="middle" font-size="10.5" fill="#6B7280">Rumus: n × (n − 1) ÷ 2</text>
+    `,
+    onStep: (s, svg) => {
+      const pts = [
+        { l: 'A', x: 160, y: 80 },
+        { l: 'B', x: 230, y: 124 },
+        { l: 'C', x: 204, y: 196 },
+        { l: 'D', x: 116, y: 196 },
+        { l: 'E', x: 90, y: 124 }
+      ];
+      const edges = [
+        [0,1,2],[0,2,2],[0,3,2],[0,4,2],
+        [1,2,3],[1,3,3],[1,4,3],[2,3,3],[2,4,3],
+        [3,4,4]
+      ];
+      const activeCount = edges.filter(e => e[2] <= s).length;
+      const eg = svg.querySelector('#meshEdges');
+      const ng = svg.querySelector('#meshNodes');
+      if (eg) {
+        eg.innerHTML = edges.filter(e => e[2] <= s).map(([i,j,st]) => {
+          const col = st === s ? '#0F766E' : '#94A3B8';
+          return `<line x1="${pts[i].x}" y1="${pts[i].y}" x2="${pts[j].x}" y2="${pts[j].y}" stroke="${col}" stroke-width="${st===s?'2.5':'1.8'}"/>`;
+        }).join('');
+      }
+      if (ng) {
+        ng.innerHTML = pts.map(p => `<g>
+          <circle cx="${p.x}" cy="${p.y}" r="15" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+          <text x="${p.x}" y="${p.y+4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#115E59">${p.l}</text>
+        </g>`).join('');
+      }
+      const txt = svg.querySelector('#meshStepTxt');
+      if (txt) txt.textContent = `${activeCount} dari 10 sambungan terpasang`;
+    },
+    codeTitle: '🧩 Rumus Sambungan Mesh Penuh',
+    code: 'Jumlah sambungan = n × (n − 1) ÷ 2\nContoh n = 5     → 5 × 4 ÷ 2 = 10 kabel\nLatihan n = 6    → coba hitung di Evaluasi!',
+    core: '<b>Inti konsep:</b> Mesh sangat andal karena punya banyak jalur cadangan, tetapi kebutuhan kabelnya melonjak cepat saat jumlah komputer bertambah.',
+    rel: [
+      ['5 orang berjabat tangan', 'Total 4 + 3 + 2 + 1 = 10 jabat tangan unik.'],
+      ['Banyak jalur cadangan', 'Satu kabel putus, data masih bisa lewat jalur lain.']
+    ]
+  });
+
+  // ── 4. Bab 2.2: DHCP & Cek Gangguan (ping/tracert) ──
+  mountStepAnim('anim_dhcp_ping', {
+    page: 'bab2',
+    badge: '🎬 Animasi Analogi · Bab 2',
+    title: 'Nomor Antrean DHCP & Langkah Cek Gangguan',
+    subtitle: 'Urutan memeriksa koneksi kabel dari diri sendiri hingga ke internet menggunakan ipconfig, ping, dan tracert.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: '1. Periksa kabel & lampu port', d: 'Pastikan kabel RJ45 terpasang rapat dan lampu indikator port menyala—seperti mengecek steker listrik.' },
+      { t: '2. Dapat IP dari DHCP (ipconfig)', d: 'Server DHCP memberi IP otomatis seperti mesin nomor antrean di bank. Jika gagal, muncul IP 169.254.x.x.' },
+      { t: '3. Uji diri sendiri (ping 127.0.0.1)', d: 'Loopback memastikan kartu jaringan & TCP/IP di komputer sendiri normal—seperti mengetes suara sendiri.' },
+      { t: '4. Uji gateway (ping router)', d: 'Mengirim ping ke alamat router lokal untuk memastikan jalur LAN ke gerbang kompleks tidak putus.' },
+      { t: '5. Uji internet (ping situs / tracert)', d: 'Menguji nama domain & jalur keluar ke kota lain. tracert menampilkan setiap titik yang dilewati paket.' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">Tahap Uji Koneksi Jaringan</text>
+
+      <rect id="dpCable" class="m3-box" x="28" y="56" width="264" height="30" rx="8" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.6"/>
+      <text x="40" y="75" font-size="11" font-weight="700" fill="#1F2937">1. Kabel &amp; Lampu Port</text>
+      <text x="282" y="75" text-anchor="end" font-size="9.5" fill="#6B7280">Lapisan fisik</text>
+
+      <rect id="dpDhcp" class="m3-box" x="28" y="92" width="264" height="30" rx="8" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.6"/>
+      <text x="40" y="111" font-size="11" font-weight="700" fill="#1F2937">2. ipconfig (DHCP)</text>
+      <text x="282" y="111" text-anchor="end" font-size="9.5" fill="#6B7280">Bukan 169.254.x.x</text>
+
+      <rect id="dpLoop" class="m3-box" x="28" y="128" width="264" height="30" rx="8" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.6"/>
+      <text x="40" y="147" font-size="11" font-weight="700" fill="#1F2937">3. ping 127.0.0.1</text>
+      <text x="282" y="147" text-anchor="end" font-size="9.5" fill="#6B7280">Uji loopback sendiri</text>
+
+      <rect id="dpGw" class="m3-box" x="28" y="164" width="264" height="30" rx="8" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.6"/>
+      <text x="40" y="183" font-size="11" font-weight="700" fill="#1F2937">4. ping gateway</text>
+      <text x="282" y="183" text-anchor="end" font-size="9.5" fill="#6B7280">Ketuk gerbang router</text>
+
+      <rect id="dpNet" class="m3-box" x="28" y="200" width="264" height="30" rx="8" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.6"/>
+      <text x="40" y="219" font-size="11" font-weight="700" fill="#1F2937">5. ping situs / tracert</text>
+      <text x="282" y="219" text-anchor="end" font-size="9.5" fill="#6B7280">Lacak jalur internet</text>
+    `,
+    codeTitle: '🧩 Ringkasan Urutan Diagnosa',
+    code: '1. Cek lampu port LAN\n2. ipconfig            → pastikan IP bukan 169.254.x.x\n3. ping 127.0.0.1      → cek sistem jaringan lokal\n4. ping [IP gateway]   → cek jalur ke router\n5. ping kemenag.go.id  → cek DNS & akses internet\n6. tracert [tujuan]    → lihat titik lompatan paket',
+    core: '<b>Inti konsep:</b> Memeriksa gangguan selalu dimulai dari titik terdekat (kabel fisik → komputer sendiri → router → internet).',
+    rel: [
+      ['Mesin nomor antrean', 'DHCP memberi IP dinamis otomatis saat perangkat terhubung.'],
+      ['169.254.x.x', 'Tanda perangkat gagal mendapat IP dari DHCP.'],
+      ['Mengetuk gerbang kompleks', 'Menguji apakah router (gateway) dapat dijangkau.']
+    ]
+  });
+
+  // ── 5. Bab 2.3: Membagi Gang 256 Nomor (/26) ──
+  mountStepAnim('anim_subnet', {
+    page: 'bab2',
+    badge: '🎬 Animasi Analogi · Bab 2',
+    title: 'Membagi Gang 256 Nomor: Contoh 192.168.1.100/26',
+    subtitle: 'Lihat bagaimana prefiks /26 membelah satu blok /24 (256 nomor) menjadi 4 blok berisi masing-masing 64 alamat.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: 'Hitung mask & ukuran blok', d: 'Prefiks /26 memiliki subnet mask 255.255.255.192. Ukuran setiap blok adalah 256 − 192 = 64 alamat.' },
+      { t: 'Buat 4 blok kelipatan 64', d: 'Satu gang berisi 256 nomor dibagi menjadi 4 blok: 0–63, 64–127, 128–191, dan 192–255.' },
+      { t: 'Temukan blok untuk .100', d: 'Angka 100 berada di antara 64 dan 127! Jadi alamat 192.168.1.100 masuk ke Blok 2.' },
+      { t: 'Tentukan network, broadcast & host', d: 'Nomor paling depan (.64) = Network, paling belakang (.127) = Broadcast. Sisanya (.65–.126) = 62 host yang bisa dipakai!' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">192.168.1.100/26</text>
+      <text x="160" y="54" text-anchor="middle" font-size="10.5" fill="#6B7280">Mask 255.255.255.192 · Blok = 256 − 192 = 64</text>
+      <g id="snBlocks"></g>
+      <g class="st on-s4">
+        <rect x="28" y="160" width="264" height="68" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+        <text x="160" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115E59">Blok 2: 192.168.1.64 – 192.168.1.127</text>
+        <text x="160" y="198" text-anchor="middle" font-size="10.5" fill="#4B5563">Network: .64  ·  Broadcast: .127</text>
+        <text x="160" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Host usable: .65 – .126 (62 perangkat)</text>
+      </g>
+    `,
+    onStep: (s, svg) => {
+      const blocks = [
+        { lbl: 'Blok 1', rng: '0–63' },
+        { lbl: 'Blok 2', rng: '64–127' },
+        { lbl: 'Blok 3', rng: '128–191' },
+        { lbl: 'Blok 4', rng: '192–255' }
+      ];
+      const g = svg.querySelector('#snBlocks');
+      if (!g) return;
+      g.innerHTML = blocks.map((b, i) => {
+        const x = 28 + i * 67;
+        const show = s >= 2;
+        const hi = s >= 3 && i === 1;
+        return `<g opacity="${show ? '1' : '0.22'}">
+          <rect x="${x}" y="78" width="62" height="66" rx="8" fill="${hi ? '#CCFBF1' : '#F4F2EC'}" stroke="${hi ? '#0F766E' : '#94A3B8'}" stroke-width="${hi ? '2.5' : '1.5'}"/>
+          <text x="${x+31}" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="${hi ? '#115E59' : '#475569'}">${b.lbl}</text>
+          <text x="${x+31}" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="${hi ? '#0F766E' : '#1F2937'}">${b.rng}</text>
+          ${hi ? `<text x="${x+31}" y="137" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F766E">.100 di sini!</text>` : ''}
+        </g>`;
+      }).join('');
+    },
+    codeTitle: '🧩 Rangkuman Perhitungan /26',
+    code: 'Subnet mask  : 255.255.255.192\nUkuran blok  : 256 − 192 = 64\nNetwork      : 192.168.1.64\nBroadcast    : 192.168.1.127\nHost usable  : 192.168.1.65 – 192.168.1.126 (2^6 − 2 = 62)',
+    core: '<b>Inti konsep:</b> Selalu kurangi <code>2</code> dari total alamat per blok untuk memisahkan alamat <b>network</b> (nama jalan) dan <b>broadcast</b> (pengumuman semua rumah).',
+    rel: [
+      ['Gang 256 nomor dibagi 4', 'Prefiks /26 membagi ruang /24 menjadi 4 subnet berukuran 64.'],
+      ['Nomor rumah pertama/terakhir', 'Tidak dipakai untuk perangkat karena khusus network & broadcast.']
+    ]
+  });
+
+  // ── 6. Bab 2.4: Mengemas Paket (4 Lapisan TCP/IP) ──
+  mountStepAnim('anim_tcpip', {
+    page: 'bab2',
+    badge: '🎬 Animasi Analogi · Bab 2',
+    title: 'Mengemas Paket: 4 Lapisan Model TCP/IP',
+    subtitle: 'Data yang dikirim melewati 4 lapisan berurutan—seperti penulis, pengemas, kurir beralamat, dan jalan raya.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: '1. Lapisan Aplikasi', d: 'Isi surat disiapkan oleh layanan pengguna seperti HTTPS (port 443), DNS (53), atau SMTP (25).' },
+      { t: '2. Lapisan Transport', d: 'Memilih jenis pengiriman: TCP (ada tanda terima, pasti lengkap) atau UDP (ringan cepat seperti radio).' },
+      { t: '3. Lapisan Internet', d: 'Menempelkan alamat IP asal dan tujuan serta menentukan rute perjalanan paket.' },
+      { t: '4. Lapisan Akses Jaringan', d: 'Mengirim data dalam bentuk listrik, cahaya, atau gelombang radio lewat Ethernet atau Wi-Fi.' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">4 Lapisan TCP/IP</text>
+
+      <rect id="ly4" class="m3-box" x="30" y="56" width="260" height="38" rx="9" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="44" y="79" font-size="11.5" font-weight="700" fill="#1F2937">1. Aplikasi</text>
+      <text x="278" y="79" text-anchor="end" font-size="9.5" fill="#4B5563">HTTPS, DNS, SMTP · Isi surat</text>
+
+      <rect id="ly3" class="m3-box" x="30" y="102" width="260" height="38" rx="9" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="44" y="125" font-size="11.5" font-weight="700" fill="#1F2937">2. Transport</text>
+      <text x="278" y="125" text-anchor="end" font-size="9.5" fill="#4B5563">TCP / UDP · Layanan kirim</text>
+
+      <rect id="ly2" class="m3-box" x="30" y="148" width="260" height="38" rx="9" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="44" y="171" font-size="11.5" font-weight="700" fill="#1F2937">3. Internet</text>
+      <text x="278" y="171" text-anchor="end" font-size="9.5" fill="#4B5563">IP · Alamat &amp; rute tujuan</text>
+
+      <rect id="ly1" class="m3-box" x="30" y="194" width="260" height="38" rx="9" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="44" y="217" font-size="11.5" font-weight="700" fill="#1F2937">4. Akses Jaringan</text>
+      <text x="278" y="217" text-anchor="end" font-size="9.5" fill="#4B5563">Ethernet / Wi-Fi · Jalan</text>
+    `,
+    codeTitle: '🧩 Pemetaan TCP/IP & Port',
+    code: 'Aplikasi       : HTTPS (443), HTTP (80), DNS (53), SMTP (25), FTP (21)\nTransport      : TCP (tanda terima) / UDP (ringan)\nInternet       : IP (pengalamatan & rute)\nAkses Jaringan : Ethernet, Wi-Fi, serat optik',
+    core: '<b>Inti konsep:</b> Pembagian lapisan membuat tiap protokol fokus pada tugasnya masing-masing; alamat IP = alamat gedung, port = nomor loket.',
+    rel: [
+      ['Isi surat', 'Lapisan Aplikasi (HTTPS, surel, DNS).'],
+      ['Tanda terima vs radio', 'TCP menjamin tiba lengkap; UDP lebih ringan.'],
+      ['Alamat & jalan raya', 'Lapisan Internet (IP) dan Akses Jaringan (Ethernet/Wi-Fi).']
+    ]
+  });
+
+  // ── 7. Bab 3.2: Surat Tersegel & Kunci Ganda (2FA) ──
+  mountStepAnim('anim_sec2fa', {
+    page: 'bab3',
+    badge: '🎬 Animasi Analogi · Bab 3',
+    title: 'Menangkal Pembobolan: HTTPS, Sandi Kuat, dan 2FA',
+    subtitle: 'Tiga kebiasaan utama agar akun tetap aman meskipun ada upaya phishing atau pencurian kata sandi.',
+    viewBox: '0 0 320 260',
+    steps: [
+      { t: '1. Kenali umpan phishing', d: 'Jangan langsung klik tautan berhadiah atau mendesak. Periksa pengirim & alamat situs—ibarat mengenali umpan di kail pemancing.' },
+      { t: '2. Pastikan HTTPS terenkripsi', d: 'Gunakan koneksi HTTPS (port 443) seperti surat dalam amplop tersegel, bukan HTTP biasa yang seperti kartu pos terbuka.' },
+      { t: '3. Kunci utama: sandi kuat & unik', d: 'Minimal 12 karakter kombinasi besar/kecil/angka/simbol, serta berbeda untuk setiap akun (gembok banyak roda).' },
+      { t: '4. Lapisan kedua: 2FA', d: 'Meskipun sandi bocor, pencuri tetap tertahan karena butuh bukti kedua (kode autentikator)—seperti di ATM perlu kartu DAN PIN.' }
+    ],
+    svg: `
+      <rect x="14" y="14" width="292" height="232" rx="14" fill="#FFFFFF" stroke="#D9E5EE"/>
+      <text x="160" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2937">Pertahanan Berlapis Akun</text>
+
+      <rect id="secPhish" class="m3-box" x="28" y="58" width="124" height="72" rx="10" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="90" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#991B1B">1. Saring Phishing</text>
+      <text x="90" y="102" text-anchor="middle" font-size="9.5" fill="#4B5563">Cek pengirim &amp; link</text>
+      <text x="90" y="116" text-anchor="middle" font-size="9" fill="#991B1B">Jangan bagi OTP</text>
+
+      <rect id="secHttps" class="m3-box" x="168" y="58" width="124" height="72" rx="10" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="230" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">2. Koneksi HTTPS</text>
+      <text x="230" y="102" text-anchor="middle" font-size="9.5" fill="#4B5563">Surat tersegel</text>
+      <text x="230" y="116" text-anchor="middle" font-size="9" fill="#166534">Terenkripsi (443)</text>
+
+      <rect id="secPw" class="m3-box" x="28" y="148" width="124" height="72" rx="10" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="90" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#115E59">3. Sandi Kuat</text>
+      <text x="90" y="192" text-anchor="middle" font-size="9.5" fill="#4B5563">≥12 karakter unik</text>
+      <text x="90" y="206" text-anchor="middle" font-size="9" fill="#115E59">1 akun, 1 sandi</text>
+
+      <rect id="sec2fa" class="m3-box" x="168" y="148" width="124" height="72" rx="10" fill="#F4F2EC" stroke="#94A3B8" stroke-width="1.8"/>
+      <text x="230" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">4. Aktifkan 2FA</text>
+      <text x="230" y="192" text-anchor="middle" font-size="9.5" fill="#4B5563">Bukti ke-2 (OTP)</text>
+      <text x="230" y="206" text-anchor="middle" font-size="9" fill="#075985">Kartu + PIN ATM</text>
+    `,
+    codeTitle: '🧩 Checklist Akun Aman',
+    code: '✓ Tidak mengklik tautan login mendesak / berhadiah\n✓ Alamat situs memakai HTTPS dan domain resmi\n✓ Sandi ≥ 12 karakter, berbeda tiap akun\n✓ 2FA aktif (aplikasi autentikator)',
+    core: '<b>Inti konsep:</b> Keamanan digital bekerja berlapis. Jika satu lapis terancam (mis. sandi bocor), lapis berikutnya (2FA) tetap menjaga akunmu.',
+    rel: [
+      ['Kartu pos vs Surat tersegel', 'Perbedaan HTTP (terbuka) dan HTTPS (terenkripsi).'],
+      ['Gembok banyak roda', 'Kata sandi panjang dan beragam jauh lebih sulit ditebak.'],
+      ['Kartu + PIN ATM', 'Autentikasi dua langkah membutuhkan dua bukti sekaligus.']
+    ]
+  });
+
+  // ── Lab 1: Penjelajah Topologi SVG + Kalkulator Mesh ──
+  const TOPO_INFO = {
+    star: {
+      cap: 'Star (paling umum di lab): semua komputer terhubung ke switch pusat. Satu kabel putus tidak memengaruhi perangkat lain.',
+      draw: () => {
+        const c = [210, 110];
+        const pts = [[100,45],[320,45],[70,150],[350,150],[210,192]];
+        return pts.map(([x,y]) => `<line x1="${c[0]}" y1="${c[1]}" x2="${x}" y2="${y}" stroke="#0F766E" stroke-width="2.5"/>`).join('')
+          + pts.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">PC${i+1}</text>`).join('')
+          + `<rect x="176" y="92" width="68" height="36" rx="8" fill="#0F766E"/><text x="210" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">SWITCH</text>`;
+      }
+    },
+    bus: {
+      cap: 'Bus: semua perangkat menempel pada satu kabel utama. Hemat kabel, tetapi kabel utama putus mengganggu seluruh jaringan.',
+      draw: () => {
+        const xs = [80, 165, 255, 340];
+        return `<line x1="40" y1="110" x2="380" y2="110" stroke="#0F766E" stroke-width="4.5"/>`
+          + xs.map((x,i) => {
+              const y = i%2===0 ? 48 : 172;
+              return `<line x1="${x}" y1="110" x2="${x}" y2="${y}" stroke="#64748B" stroke-width="2"/>`
+                + `<circle cx="${x}" cy="${y}" r="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>`
+                + `<text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">PC${i+1}</text>`;
+            }).join('')
+          + `<rect x="30" y="102" width="12" height="16" rx="2" fill="#D97706"/><rect x="378" y="102" width="12" height="16" rx="2" fill="#D97706"/>`;
+      }
+    },
+    ring: {
+      cap: 'Ring: perangkat membentuk lingkaran tertutup. Giliran kirim teratur, tetapi satu putus dapat mengganggu lingkaran tunggal.',
+      draw: () => {
+        const pts = [[210,36],[315,110],[210,184],[105,110]];
+        const lines = pts.map((p,i) => {
+          const n = pts[(i+1)%pts.length];
+          return `<line x1="${p[0]}" y1="${p[1]}" x2="${n[0]}" y2="${n[1]}" stroke="#0F766E" stroke-width="2.5"/>`;
+        }).join('');
+        return lines + pts.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">PC${i+1}</text>`).join('');
+      }
+    },
+    tree: {
+      cap: 'Tree: beberapa topologi star bertingkat. Mudah diperluas, tetapi cabang bergantung pada switch induknya.',
+      draw: () => {
+        return `<line x1="210" y1="42" x2="120" y2="108" stroke="#0F766E" stroke-width="2.5"/>
+          <line x1="210" y1="42" x2="300" y2="108" stroke="#0F766E" stroke-width="2.5"/>
+          <line x1="120" y1="108" x2="72" y2="178" stroke="#64748B" stroke-width="2"/>
+          <line x1="120" y1="108" x2="168" y2="178" stroke="#64748B" stroke-width="2"/>
+          <line x1="300" y1="108" x2="252" y2="178" stroke="#64748B" stroke-width="2"/>
+          <line x1="300" y1="108" x2="348" y2="178" stroke="#64748B" stroke-width="2"/>
+          <rect x="172" y="24" width="76" height="30" rx="7" fill="#0F766E"/><text x="210" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">INDUK</text>
+          <rect x="86" y="92" width="68" height="28" rx="7" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.8"/><text x="120" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">SW-A</text>
+          <rect x="266" y="92" width="68" height="28" rx="7" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.8"/><text x="300" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115E59">SW-B</text>`
+          + [[72,178,'PC1'],[168,178,'PC2'],[252,178,'PC3'],[348,178,'PC4']].map(([x,y,l]) =>
+            `<circle cx="${x}" cy="${y}" r="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2937">${l}</text>`).join('');
+      }
+    },
+    mesh: {
+      cap: 'Mesh penuh: semua perangkat saling terhubung langsung. Banyak jalur cadangan, tetapi mahal dan rumit.',
+      draw: () => {
+        const pts = [[210,34],[298,86],[264,180],[156,180],[122,86]];
+        let lines = '';
+        for (let i=0;i<pts.length;i++) for (let j=i+1;j<pts.length;j++) {
+          lines += `<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="#0F766E" stroke-width="1.8" opacity="0.72"/>`;
+        }
+        return lines + pts.map(([x,y],i) => `<circle cx="${x}" cy="${y}" r="15" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">PC${i+1}</text>`).join('');
+      }
+    },
+    hybrid: {
+      cap: 'Hybrid: gabungan beberapa topologi (mis. Star + Bus/Ring) sesuai kebutuhan lokasi gedung.',
+      draw: () => {
+        return `<line x1="110" y1="110" x2="255" y2="110" stroke="#D97706" stroke-width="3.5"/>
+          <line x1="110" y1="110" x2="55" y2="55" stroke="#0F766E" stroke-width="2"/>
+          <line x1="110" y1="110" x2="55" y2="165" stroke="#0F766E" stroke-width="2"/>
+          <line x1="110" y1="110" x2="150" y2="55" stroke="#0F766E" stroke-width="2"/>
+          <line x1="255" y1="110" x2="320" y2="55" stroke="#0F766E" stroke-width="2"/>
+          <line x1="320" y1="55" x2="365" y2="110" stroke="#0F766E" stroke-width="2"/>
+          <line x1="365" y1="110" x2="320" y2="165" stroke="#0F766E" stroke-width="2"/>
+          <line x1="320" y1="165" x2="255" y2="110" stroke="#0F766E" stroke-width="2"/>
+          <rect x="82" y="94" width="56" height="32" rx="7" fill="#0F766E"/><text x="110" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">STAR</text>
+          <rect x="230" y="94" width="50" height="32" rx="7" fill="#D97706"/><text x="255" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">RING</text>`
+          + [[55,55],[55,165],[150,55],[320,55],[365,110],[320,165]].map(([x,y]) =>
+            `<circle cx="${x}" cy="${y}" r="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>`).join('');
+      }
+    }
+  };
+  function drawTopo(k) {
+    const info = TOPO_INFO[k] || TOPO_INFO.star;
+    document.getElementById('topoSvg').innerHTML = info.draw();
+    document.getElementById('topoCaption').textContent = info.cap;
+    document.querySelectorAll('#topoBtns .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.topo === k));
+  }
+  document.getElementById('topoBtns')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-topo]');
+    if (b) drawTopo(b.dataset.topo);
+  });
+  drawTopo('star');
+
+  function calcMesh() {
+    const inp = document.getElementById('meshN');
+    const n = Math.max(2, Math.min(15, Number(inp.value) || 5));
+    inp.value = n;
+    const cables = n * (n - 1) / 2;
+    document.getElementById('meshOut').textContent = `${n} × ${n - 1} ÷ 2 = ${cables} kabel`;
+  }
+  document.getElementById('meshN')?.addEventListener('input', calcMesh);
+  calcMesh();
+
+  // ── Lab 2.1: Visual Warna Kabel T568B & T568A ──
+  const W_STYLE = {
+    PO: { name: 'Putih Oranye', bg: 'repeating-linear-gradient(45deg,#F97316,#F97316 5px,#FFFFFF 5px,#FFFFFF 10px)' },
+    O:  { name: 'Oranye', bg: '#F97316' },
+    PH: { name: 'Putih Hijau', bg: 'repeating-linear-gradient(45deg,#16A34A,#16A34A 5px,#FFFFFF 5px,#FFFFFF 10px)' },
+    B:  { name: 'Biru', bg: '#2563EB' },
+    PB: { name: 'Putih Biru', bg: 'repeating-linear-gradient(45deg,#2563EB,#2563EB 5px,#FFFFFF 5px,#FFFFFF 10px)' },
+    H:  { name: 'Hijau', bg: '#16A34A' },
+    PC: { name: 'Putih Cokelat', bg: 'repeating-linear-gradient(45deg,#78350F,#78350F 5px,#FFFFFF 5px,#FFFFFF 10px)' },
+    C:  { name: 'Cokelat', bg: '#78350F' }
+  };
+  const T568B = ['PO','O','PH','B','PB','H','PC','C'];
+  const T568A = ['PH','H','PO','B','PB','O','PC','C'];
+  function renderWire(mode) {
+    const seq = mode === 'A' ? T568A : T568B;
+    document.getElementById('wireGrid').innerHTML = seq.map((code, i) => `
+      <div class="wire-pin">
+        <span class="pin-num">Pin ${i+1}</span>
+        <div class="wire-swatch" style="background:${W_STYLE[code].bg}"></div>
+        <span class="pin-name">${W_STYLE[code].name}</span>
+      </div>
+    `).join('');
+    document.getElementById('wireNote').textContent = mode === 'A'
+      ? 'T568A: pasangan hijau dan oranye bertukar posisi (pin 1–2 dan 3–6). Dipasangkan dengan T568B untuk membuat kabel crossover.'
+      : 'T568B: standar paling umum untuk kabel straight (kedua ujung memakai T568B, mis. komputer ke switch).';
+    document.getElementById('wireBBtn').classList.toggle('active', mode !== 'A');
+    document.getElementById('wireABtn').classList.toggle('active', mode === 'A');
+  }
+  document.getElementById('wireBBtn')?.addEventListener('click', () => renderWire('B'));
+  document.getElementById('wireABtn')?.addEventListener('click', () => renderWire('A'));
+  renderWire('B');
+
+  // ── Lab 2.3: Kalkulator Subnet IPv4 (/24 - /28) ──
+  function detectIpType(o) {
+    if (o[0] === 127) return 'Loopback (uji lokal)';
+    if (o[0] === 169 && o[1] === 254) return 'APIPA (gagal DHCP)';
+    if (o[0] === 10) return 'Privat (Kelas A)';
+    if (o[0] === 172 && o[1] >= 16 && o[1] <= 31) return 'Privat (Kelas B)';
+    if (o[0] === 192 && o[1] === 168) return 'Privat (Kelas C)';
+    if (o[0] >= 224 && o[0] <= 239) return 'Multicast (Kelas D)';
+    if (o[0] >= 240) return 'Cadangan (Kelas E)';
+    return 'Publik';
+  }
+  function calcSubnet() {
+    const raw = document.getElementById('subIp').value.trim();
+    const pref = Number(document.getElementById('subPrefix').value);
+    const errEl = document.getElementById('subErr');
+    const parts = raw.split('.');
+    if (parts.length !== 4 || parts.some(p => !/^\d+$/.test(p) || Number(p) < 0 || Number(p) > 255)) {
+      errEl.textContent = 'Format IP tidak valid. Gunakan 4 angka antara 0–255, contoh: 192.168.1.100';
+      return;
+    }
+    errEl.textContent = '';
+    const o = parts.map(Number);
+    const lastMask = 256 - Math.pow(2, 32 - pref);
+    const blockSize = Math.pow(2, 32 - pref);
+    const hosts = blockSize - 2;
+    const netLast = Math.floor(o[3] / blockSize) * blockSize;
+    const bcastLast = netLast + blockSize - 1;
+    const base = `${o[0]}.${o[1]}.${o[2]}`;
+    const maskStr = `255.255.255.${lastMask}`;
+    const binLast = o[3].toString(2).padStart(8, '0');
+    const ipType = detectIpType(o);
+
+    document.getElementById('subResults').innerHTML = `
+      <div class="kv-card"><span>Subnet Mask</span><strong>${maskStr}</strong></div>
+      <div class="kv-card"><span>Ukuran Blok</span><strong>${blockSize} alamat</strong></div>
+      <div class="kv-card"><span>Alamat Network</span><strong>${base}.${netLast}</strong></div>
+      <div class="kv-card"><span>Alamat Broadcast</span><strong>${base}.${bcastLast}</strong></div>
+      <div class="kv-card"><span>Rentang Host Usable</span><strong>.${netLast + 1} – .${bcastLast - 1} (${hosts})</strong></div>
+      <div class="kv-card"><span>Jenis &amp; Biner Oktet 4</span><strong>${ipType}<br>${binLast}</strong></div>
+    `;
+    const totalBlocks = 256 / blockSize;
+    const blkHtml = [];
+    for (let i = 0; i < totalBlocks; i++) {
+      const start = i * blockSize;
+      const end = start + blockSize - 1;
+      const isAct = o[3] >= start && o[3] <= end;
+      if (totalBlocks <= 8 || isAct || i === 0 || i === totalBlocks - 1) {
+        blkHtml.push(`<div class="sblock ${isAct ? 'active' : ''}"><span>Blok ${i+1}</span><strong>.${start} – .${end}</strong></div>`);
+      }
+    }
+    document.getElementById('subBlocks').innerHTML = blkHtml.join('');
+  }
+  window.presetSubnet = function (ip, p) {
+    document.getElementById('subIp').value = ip;
+    document.getElementById('subPrefix').value = String(p);
+    calcSubnet();
+  };
+  document.getElementById('calcSubBtn')?.addEventListener('click', calcSubnet);
+  calcSubnet();
+
+  // ── Lab 3.1A: Klasifikasi Data Privasi ──
+  const PRIV_ITEMS = [
+    { label: 'Kode OTP masuk dari SMS', ans: 'Rahasia', exp: 'Kunci rumah—tidak boleh diberikan kepada siapa pun.' },
+    { label: 'Jadwal alamat rumah lengkap', ans: 'Hati-hati', exp: 'Hanya untuk pihak tepercaya yang memang berkepentingan.' },
+    { label: 'Hobi bermain bulu tangkis', ans: 'Umum', exp: 'Informasi umum yang wajar dibagikan.' },
+    { label: 'Kata sandi surel madrasah', ans: 'Rahasia', exp: 'Sandi melindungi akses seluruh akun pribadimu.' }
+  ];
+  const dcHost = document.getElementById('dataClassLab');
+  if (dcHost) {
+    dcHost.innerHTML = PRIV_ITEMS.map((it, idx) => `
+      <div class="data-item-row" data-di="${idx}">
+        <span class="di-label">${escapeHtml(it.label)}</span>
+        <div class="di-btns">
+          ${['Rahasia','Hati-hati','Umum'].map(opt => `<button type="button" class="pill-btn" data-opt="${opt}">${opt}</button>`).join('')}
+        </div>
+        <div class="di-fb small" id="dc_fb_${idx}" hidden></div>
+      </div>
+    `).join('');
+    dcHost.addEventListener('click', e => {
+      const btn = e.target.closest('[data-opt]');
+      if (!btn) return;
+      const row = btn.closest('[data-di]');
+      const idx = Number(row.dataset.di);
+      const it = PRIV_ITEMS[idx];
+      const ok = btn.dataset.opt === it.ans;
+      row.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      const fb = document.getElementById(`dc_fb_${idx}`);
+      fb.hidden = false;
+      fb.style.color = ok ? '#166534' : '#991B1B';
+      fb.textContent = (ok ? `Tepat (${it.ans}). ` : `Kurang tepat—seharusnya ${it.ans}. `) + it.exp;
+    });
+  }
+
+  // ── Lab 3.1B: Detektor Pesan Phishing ──
+  const foundFlags = new Set();
+  function updatePhish() {
+    document.getElementById('phishStatus').textContent = foundFlags.size === 4
+      ? '✔ Hebat! Semua 4 ciri phishing berhasil terdeteksi.'
+      : `Tanda ditemukan: ${foundFlags.size} dari 4`;
+  }
+  document.querySelectorAll('.phish-flag').forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.dataset.fid;
+      if (foundFlags.has(id)) return;
+      foundFlags.add(id);
+      el.classList.add('found');
+      const li = document.createElement('li');
+      li.innerHTML = `<b>${escapeHtml(el.textContent)}:</b> ${escapeHtml(el.dataset.note)}`;
+      document.getElementById('phishNotes').appendChild(li);
+      updatePhish();
+    });
+  });
+  document.getElementById('phishReset')?.addEventListener('click', () => {
+    foundFlags.clear();
+    document.querySelectorAll('.phish-flag').forEach(el => el.classList.remove('found'));
+    document.getElementById('phishNotes').innerHTML = '';
+    updatePhish();
+  });
+
+  // ── Lab 3.2: Penguji Kekuatan Kata Sandi (Lokal) ──
+  window.checkPw = function () {
+    const val = document.getElementById('pwInput').value || '';
+    const rLen = val.length >= 12;
+    const rUp = /[A-Z]/.test(val);
+    const rLo = /[a-z]/.test(val);
+    const rNum = /\d/.test(val);
+    const rSym = /[^A-Za-z0-9]/.test(val);
+    const score = [rLen, rUp, rLo, rNum, rSym].filter(Boolean).length;
+    const setRule = (id, ok, txt) => {
+      const el = document.getElementById(id);
+      el.classList.toggle('ok', ok);
+      el.textContent = (ok ? '✔ ' : '○ ') + txt;
+    };
+    setRule('rLen', rLen, 'Minimal 12 karakter');
+    setRule('rUp', rUp, 'Ada huruf besar (A–Z)');
+    setRule('rLo', rLo, 'Ada huruf kecil (a–z)');
+    setRule('rNum', rNum, 'Ada angka (0–9)');
+    setRule('rSym', rSym, 'Ada simbol (!@#$…)');
+    const bar = document.getElementById('pwBar');
+    bar.style.width = `${score * 20}%`;
+    bar.style.background = score <= 2 ? '#DC2626' : (score <= 4 ? '#D97706' : '#16A34A');
+    const label = score === 0 ? 'Masukkan contoh sandi untuk diuji.' :
+      score <= 2 ? 'Lemah — mudah ditebak!' :
+      score <= 4 ? 'Sedang — lengkapi kriteria yang kurang.' :
+      'Kuat! Ingat: hindari data pribadi dan gunakan 1 akun, 1 sandi.';
+    document.getElementById('pwVerdict').textContent = `Skor: ${score} / 5 — ${label}`;
+  };
+  document.getElementById('pwInput')?.addEventListener('input', window.checkPw);
+
+  // ── Evaluasi: Kuis Cepat 10 Soal ──
+  initQuiz('m3quiz', [
+    {
+      q: 'Perangkat yang meneruskan data tepat ke perangkat tujuan di dalam satu LAN adalah...',
+      opts: ['Router', 'Switch', 'Modem', 'Repeater'],
+      ans: 1,
+      exp: 'Switch meneruskan data di dalam satu LAN (seperti petugas asrama), sedangkan router menghubungkan antarjaringan.'
+    },
+    {
+      q: 'Layanan yang menerjemahkan nama situs seperti kemenag.go.id menjadi alamat IP adalah...',
+      opts: ['DHCP', 'DNS', 'FTP', 'SMTP'],
+      ans: 1,
+      exp: 'DNS berfungsi seperti daftar kontak ponsel yang mencari angka alamat IP dari nama domain.'
+    },
+    {
+      q: 'Dalam topik jenis jaringan berdasarkan jangkauan, singkatan MAN berarti...',
+      opts: ['Madrasah Aliyah Negeri', 'Metropolitan Area Network', 'Mobile Access Node', 'Multi Area Network'],
+      ans: 1,
+      exp: 'MAN (Metropolitan Area Network) adalah jaringan berjangkauan satu kota, seperti jaringan antarkantor pemda.'
+    },
+    {
+      q: 'Pada topologi mesh penuh dengan 6 komputer, jumlah kabel yang dibutuhkan adalah...',
+      opts: ['10 kabel', '12 kabel', '15 kabel', '30 kabel'],
+      ans: 2,
+      exp: 'Rumusnya n × (n − 1) ÷ 2 = 6 × 5 ÷ 2 = 15 kabel.'
+    },
+    {
+      q: 'Komputer mendapatkan alamat 169.254.3.7. Kondisi ini menandakan bahwa...',
+      opts: ['Internet sangat cepat', 'Perangkat terhubung ke IPv6', 'Perangkat tidak mendapat alamat IP dari DHCP', 'Alamat IP tersebut adalah IP publik'],
+      ans: 2,
+      exp: 'Alamat 169.254.x.x (APIPA) menunjukkan kegagalan perangkat memperoleh IP otomatis dari server DHCP.'
+    },
+    {
+      q: 'Jumlah host yang dapat dipakai (usable) pada subnet /27 adalah...',
+      opts: ['14', '30', '62', '126'],
+      ans: 1,
+      exp: '2^(32 − 27) − 2 = 2^5 − 2 = 32 − 2 = 30 host.'
+    },
+    {
+      q: 'Protokol HTTPS berjalan secara baku pada nomor port...',
+      opts: ['21', '25', '80', '443'],
+      ans: 3,
+      exp: 'HTTPS terenkripsi memakai port 443, sedangkan HTTP biasa memakai port 80.'
+    },
+    {
+      q: 'Protokol yang digunakan untuk mengirim surel (email) adalah...',
+      opts: ['SMTP (25)', 'FTP (21)', 'DNS (53)', 'DHCP (67/68)'],
+      ans: 0,
+      exp: 'SMTP (port 25) digunakan untuk pengiriman surel.'
+    },
+    {
+      q: 'Program berbahaya yang mengunci data korban lalu meminta tebusan disebut...',
+      opts: ['Worm', 'Ransomware', 'Trojan', 'DDoS'],
+      ans: 1,
+      exp: 'Ransomware mengenkripsi atau mengunci data lalu meminta tebusan agar data dibuka kembali.'
+    },
+    {
+      q: 'Fitur keamanan Wi-Fi yang sebaiknya dimatikan karena rentan disalahgunakan adalah...',
+      opts: ['WPA3', 'WPA2', 'WPS', 'Enkripsi kata sandi'],
+      ans: 2,
+      exp: 'WPS (cara sambung cepat) ibarat pintu samping dengan kunci sederhana sehingga sebaiknya dimatikan.'
+    }
+  ]);
+
+  // ── Evaluasi: 11 Soal Uraian (5 Dasar + 6 Lanjutan) ──
+  initEssayStorage('m3essay', 'modul3_v2_essay');
+};
+
+</script>
+</body>
+</html>
